@@ -1,0 +1,20 @@
+{
+  "name": "manojg-pm-skills",
+  "interface": {
+    "displayName": "Manoj Ganapathi | Product Management"
+  },
+  "plugins": [
+    {
+      "name": "pm-unknown-unknowns",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pm-unknown-unknowns"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "manojg-pm-skills",
+  "owner": {
+    "name": "Manoj Ganapathi",
+    "url": "https://github.com/ManojG1978"
+  },
+  "plugins": [
+    {
+      "name": "pm-unknown-unknowns",
+      "source": "./plugins/pm-unknown-unknowns",
+      "description": "Challenge a product decision, audit journeys across artifacts and track predictions and evidence in a local discovery register."
+    }
+  ],
+  "metadata": {
+    "description": "Product discovery skills by Manoj Ganapathi for testing assumptions and designing experiments."
+  }
+}

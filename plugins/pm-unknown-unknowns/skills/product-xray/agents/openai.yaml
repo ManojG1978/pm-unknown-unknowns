@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product X-Ray"
+  short_description: "Trace blind spots across product journeys"
+  default_prompt: "Use $product-xray to trace risks and opportunities across these workflows and metrics."

@@ -1,0 +1,108 @@
+{
+  "title": "Contract review | Simulated rollout review",
+  "as_of": "2026-05-11",
+  "findings": [
+    {
+      "id": "F1",
+      "area": "Batch handoff",
+      "kind": "risk",
+      "question": "Can a Ready handoff conceal a submission?",
+      "baseline": "Expand next month.",
+      "signal": "Brief B and C. Eight of 40 April batches had exceptions at first export despite complete draft approval.",
+      "hypothesis": "The draft boundary hides unresolved inputs from recipients.",
+      "rival": "A separate process reliably accounts for exceptions.",
+      "test": "Proposed five-day session before 11 May. Compare clean and exception first handoffs at equal speed. Score unprompted simulated recipient accounts against dummy inputs, including actual companion records. Rotate order. Recognition alone cannot count as resolution.",
+      "if_supported": "Any hidden file warrants a rollout hold and visible reconciliation.",
+      "if_rival": "If companion records consistently establish complete outcomes, verify the policy before expansion.",
+      "if_unclear": "With missing responses or unresolved outcomes keep the hold.",
+      "history": [
+        {
+          "date": "2026-05-04",
+          "status": "active",
+          "owner": "Unassigned (proposed operations lead)",
+          "review": "2026-05-11",
+          "evidence": "Synthetic brief A–E only. No session results.",
+          "decision": "pending",
+          "note": "Proposed review on 11 May. Shared prototype session proposed."
+        },
+        {
+          "date": "2026-05-11",
+          "status": "closed",
+          "owner": "Product lead (decision)",
+          "review": "2026-05-11",
+          "evidence": "Follow-up F, 6–8 May. Recipients marked 6/8 incomplete batches complete, 3/4 at each speed. G, 11 May. Product lead paused rollout pending original count and explicit exception disposition at export.",
+          "decision": "changed",
+          "note": "The rollout decision changed. The risk persists. Side processes were excluded and only two staff played recipients. Revisit safeguards on 18 May."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "area": "Batch handoff",
+      "kind": "opportunity",
+      "question": "Could a shared manifest replace manual lists?",
+      "baseline": "Spend a quarter accelerating summaries.",
+      "signal": "Brief A, C and D. One coordinator reported lists even on fast batches. Creation time was never measured.",
+      "hypothesis": "Exception tracking drives lists even at fast speeds.",
+      "rival": "Waiting drives lists even on clean batches.",
+      "test": "Proposed five-day session before 11 May. Record voluntary list starts and timing per simulated coordinator-batch across speed and exception conditions. Rotate within role using matched dummy inputs. Protect recipient completeness.",
+      "if_supported": "More lists with exceptions at both speeds favors a manifest prototype.",
+      "if_rival": "More lists on slow runs in both conditions favors a limited speed trial if F1 holds.",
+      "if_unclear": "Mixed effects or missing timing leave the quarter uncommitted.",
+      "history": [
+        {
+          "date": "2026-05-04",
+          "status": "active",
+          "owner": "Unassigned (proposed product lead)",
+          "review": "2026-05-11",
+          "evidence": "Synthetic brief A–E only. No session results.",
+          "decision": "pending",
+          "note": "Proposed review on 11 May. Shared prototype session proposed."
+        },
+        {
+          "date": "2026-05-11",
+          "status": "active",
+          "owner": "Unassigned (proposed product lead)",
+          "review": "2026-05-18",
+          "evidence": "Follow-up F prohibited spreadsheets. G, 11 May. Product lead retained the performance budget for now. No reconciliation replacement test ran.",
+          "decision": "pending",
+          "note": "The budget was retained. Whether to replace lists remains pending. Proposed review of that question at the scheduled 18 May meeting."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "area": "Batch handoff",
+      "kind": "risk",
+      "question": "Can recipients identify the current copy after retry?",
+      "baseline": "Expand with the current download workflow.",
+      "signal": "Brief B and C. Old downloads never update and partner use is unobserved.",
+      "hypothesis": "Recipients can keep relying on the first PDF.",
+      "rival": "Ordinary replacement routines prevent confusion.",
+      "test": "Proposed five-day session before 11 May. After successful dummy retry and approval compare ordinary resend with explicit replacement notice per simulated recipient. Match delivery times and avoid prompting a choice.",
+      "if_supported": "Stale choices corrected by notice favor version marking.",
+      "if_rival": "Consistent correct choices with ordinary resend favor documenting the routine.",
+      "if_unclear": "If both fail or delivery is uncertain inspect transfer and keep risk open.",
+      "history": [
+        {
+          "date": "2026-05-04",
+          "status": "queued",
+          "owner": "Unassigned (proposed design lead)",
+          "review": "2026-05-11",
+          "evidence": "Synthetic brief A–E only. No session results.",
+          "decision": "pending",
+          "note": "Proposed review on 11 May. Recovery replay depends on spare session time."
+        },
+        {
+          "date": "2026-05-11",
+          "status": "queued",
+          "owner": "Unassigned (proposed design lead)",
+          "review": "2026-05-18",
+          "evidence": "Follow-up F covers first PDFs only. G names no decision on recovery.",
+          "decision": "pending",
+          "note": "Recovery risk unresolved. Proposed review at the scheduled 18 May meeting."
+        }
+      ]
+    }
+  ]
+}

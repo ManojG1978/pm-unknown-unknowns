@@ -1,0 +1,4 @@
+interface:
+  display_name: "Discovery Workbench"
+  short_description: "Track predictions, evidence and product decisions"
+  default_prompt: "Use $discovery-workbench to turn these findings into a local review register."

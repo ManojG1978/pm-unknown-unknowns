@@ -1,0 +1,4 @@
+interface:
+  display_name: "PM Unknown Unknowns"
+  short_description: "Find hidden product assumptions and design a cheap test"
+  default_prompt: "Use $pm-unknown-unknowns to challenge my product decision, connect distant ideas and propose the cheapest test that could change my mind."

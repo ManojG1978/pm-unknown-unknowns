@@ -1,0 +1,43 @@
+{
+  "name": "pm-unknown-unknowns",
+  "version": "1.0.0",
+  "description": "Challenge a product decision, audit journeys across artifacts and track predictions and evidence in a local discovery register.",
+  "author": {
+    "name": "Manoj Ganapathi",
+    "url": "https://github.com/ManojG1978"
+  },
+  "homepage": "https://github.com/ManojG1978/pm-unknown-unknowns",
+  "repository": "https://github.com/ManojG1978/pm-unknown-unknowns",
+  "license": "MIT",
+  "keywords": [
+    "product-management",
+    "product-discovery",
+    "decision-making",
+    "experimentation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PM Unknown Unknowns",
+    "shortDescription": "Find product blind spots",
+    "longDescription": "Challenge a product bet or trace risks and opportunities across supplied workflows and metrics. Turn findings into testable predictions, revisit them with new evidence and optionally render a local HTML dashboard with Python.",
+    "developerName": "Manoj Ganapathi",
+    "category": "Productivity",
+    "capabilities": [
+      "Review product decisions",
+      "Audit product journeys",
+      "Track discovery evidence"
+    ],
+    "websiteURL": "https://github.com/ManojG1978/pm-unknown-unknowns",
+    "supportURL": "https://github.com/ManojG1978/pm-unknown-unknowns/issues",
+    "privacyPolicyURL": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Challenge the assumptions behind this product decision.",
+      "Trace the gaps between our product promise, workflow and metrics.",
+      "Build a discovery workbench from these findings and highlight overdue tests."
+    ],
+    "brandColor": "#116B67",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
