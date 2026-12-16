@@ -78,4 +78,4 @@ To remove the plugin, run `codex plugin remove pm-unknown-unknowns@manojg-pm-ski
 
 Both hosts use the same three skills. The optional Workbench renderer uses Python 3.10+ with the standard library. It reads named JSON snapshots and writes a new offline HTML file with local search and filters. Without file access, request JSON and Markdown in chat. Keep exports private. There are no MCP servers, hooks, network calls by the renderer or publisher telemetry. See [content review](CONTENT_REVIEW.md). Use fictional or redacted information. Your host may have access to connected tools. Model answers vary and can be wrong.
 
-[Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Change log](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+[Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Release guide](RELEASING.md) · [Change log](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)

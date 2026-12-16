@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "pm-unknown-unknowns"
 PLUGIN = ROOT / "plugins" / NAME
-SKILLS = (NAME, "product-xray", "discovery-workbench")
+SKILLS = (NAME, "product-xray", "discovery-workbench")  # Reviewed inventory
 OUT = ROOT / "dist"
 
 
@@ -47,11 +47,24 @@ def main():
     common = ["assets/icon.png", "LICENSE", "skills/discovery-workbench/scripts/render.py",
               "skills/discovery-workbench/references/register.md"]
     agents = []
+    actual = {p.name for p in (PLUGIN / "skills").iterdir() if p.is_dir()}
+    check(actual == set(SKILLS) and len(SKILLS) == len(actual), "Review SKILLS inventory")
     for name in SKILLS:
         folder = f"skills/{name}"
         skill = (PLUGIN / folder / "SKILL.md").read_text(encoding="utf-8")
         check(skill.startswith(f"---\nname: {name}\ndescription: ") and
               "\n---\n" in skill[4:], f"Check {folder} front matter")
+        header, body = skill[4:].split("\n---\n", 1)
+        description = json.loads(header.split("description: ", 1)[1])
+        check(isinstance(description, str) and 0 < len(description.strip()) <= 1024
+              and body.strip() and len(name) <= 64 and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name),
+              f"Check {folder} name, description and body")
+        agent = (PLUGIN / folder / "agents/openai.yaml").read_text(encoding="utf-8")
+        for field in ("display_name", "short_description", "default_prompt"):
+            match = re.search(rf'^  {field}: (.+)$', agent, re.MULTILINE)
+            check(match and isinstance(value := json.loads(match[1]), str) and value.strip(),
+                  f"Invalid {name} interface field {field}")
+        check(f"${name}" in value, f"Missing skill invocation for {name}")
         common.append(f"{folder}/SKILL.md")
         agents.append(f"{folder}/agents/openai.yaml")
     builds = {

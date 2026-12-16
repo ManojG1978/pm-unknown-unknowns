@@ -10,6 +10,4 @@ Open an issue describing a decision the skill mishandles. Use fictional examples
 
 ## Release
 
-Complete [content review](CONTENT_REVIEW.md) and run `python3 scripts/test_workbench.py`. Use semantic versions. Update both manifests together, refresh the changelog and run the checks above. Review the Git diff and ZIP contents. Tag the reviewed commit as `vX.Y.Z` and attach both ZIP files and SHA256SUMS from dist to its GitHub release. Keep the plugin name and marketplace name stable.
-
-For [OpenAI submission](https://developers.openai.com/plugins/deploy/submission), select Skills only and upload the OpenAI ZIP. For [Claude submission](https://code.claude.com/docs/en/plugins/publish), use this GitHub repository and folder `plugins/pm-unknown-unknowns`. Verify current portal requirements, publisher identity, policies and release approvals for each version. A GitHub release does not update either official listing.
+Use the [release guide](RELEASING.md) to prepare both manifests, run local checks, publish verified GitHub assets and update the two marketplace listings. Run `python3 scripts/release.py check` for a local rehearsal. Complete [content review](CONTENT_REVIEW.md) before merging changes into a branch tracked by a marketplace.
