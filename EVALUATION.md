@@ -43,3 +43,9 @@ In the supplied dashboard example expect three updated findings, one changed dec
 ## Is this earning a place in planning?
 
 Compare reviews of similar decisions with and without the skill. Before each review, record the proposed action, risk and time available. Afterwards capture the time used, any specific change to scope or evidence sought, and the person who made the choice. At the review date, compare the prediction with the observed outcome and record surprises. Keep examples where the original choice held. A prevented delay can matter as much as a changed decision. Do not count a polished memo or a higher reversal rate as proof of better outcomes.
+
+## Edition and tool checks
+
+Replay the [free text guide](distributions/pack.md) using only its ZIP. Confirm all four skills route correctly and the register reference is available. The text editions must offer a review in chat without fetching software.
+
+For remote or loopback tools, follow the [five positive and three negative prompts](distributions/review.md). In anonymous mode, verify that no journal tools appear. With sign-in enabled, exercise the two-account review and deletion sequence. Record the client, endpoint type, package digest, observed calls and failures. Successful installation and scripted tests alone cannot establish model routing or marketplace acceptance.

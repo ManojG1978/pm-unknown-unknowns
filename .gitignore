@@ -7,3 +7,8 @@ __pycache__/
 .env.*
 *.pem
 *.key
+.venv/
+.uv-cache/
+*.sqlite*
+*.db
+.ruff_cache/

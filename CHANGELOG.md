@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-18
+
+**Would the same decision survive a second look?** Compare the forecast with later evidence and see which other choices depended on the same belief.
+
+- Choose a script-free four-skill pack, community dashboard, standalone server or connected client. Existing community installs stay self-contained.
+- Use six calculators for break-even, pricing, sensitivity, scenario comparisons, cohort overlap and experiments with missing outcomes.
+- Run the optional private journal on a personal computer without hosting. A separate HTTP deployment supports scoped sign-in. Review shared assumptions, record outcomes, export or delete records.
+- Verify the distribution inventory and checksums. Public builds exclude local connection previews. No hosted service or marketplace approval is included.
+
 ## 1.1.0 — 2026-12-18
 
 **Which project gets the only slot, and what evidence would change the call?** Start with `$product-decision` or `/pm-unknown-unknowns:product-decision` and bring the options, deadline and one constraint.

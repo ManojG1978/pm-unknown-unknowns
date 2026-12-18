@@ -1,0 +1,154 @@
+"""Distribution boundaries, release safety and reproducibility."""
+
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import editions
+import package
+import release
+
+
+class Editions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {key: data for key, _, data in package.inventories()}
+        cls.original = cls.files["openai"] | cls.files["claude"]
+
+    def test_free_pack(self):
+        pack = self.files["agensi-free"]
+        self.assertTrue(all(k.endswith(".md") for k in pack))
+        self.assertEqual(
+            set(pack),
+            {
+                "README.md",
+                "LICENSE.md",
+                "skills/discovery-workbench/references/register.md",
+                *(f"skills/{skill}/SKILL.md" for skill in package.SKILLS),
+            },
+        )
+        self.assertNotRegex(
+            b"\n".join(pack.values()), rb"https?://|render\.py|dashboard|\.mcp\.json"
+        )
+        self.assertEqual(pack["LICENSE.md"], self.original["LICENSE"])
+        for path, data in self.files["skills"].items():
+            if path != "LICENSE":
+                self.assertEqual(data, pack[path])
+                self.assertEqual(data, self.files["directory"][path])
+                self.assertEqual(data, self.files["codex-skills"][path])
+
+    def test_isolation(self):
+        for name, data in self.files.items():
+            self.assertEqual(".mcp.json" in data, name.startswith(("codex-connected", "mcp-only")))
+            self.assertEqual(
+                any(k.endswith("render.py") for k in data), name in ("claude", "openai")
+            )
+            self.assertEqual(any(k.endswith("app.py") for k in data), name == "server")
+            self.assertEqual(
+                sum(k.endswith("SKILL.md") for k in data),
+                0 if name == "server" or name.startswith("mcp-only") else 4,
+            )
+            self.assertFalse(any(k.startswith("/") or ".." in Path(k).parts for k in data))
+
+    def test_previews(self):
+        public = dict(editions.variants(package.ROOT, self.original, preview=False))
+        self.assertFalse(any(".mcp.json" in data for data in public.values()))
+        preview = dict(editions.variants(package.ROOT, self.original))
+        for key in ("codex-connected-preview", "mcp-only-preview"):
+            self.assertIn(b"127.0.0.1", preview[key][".mcp.json"])
+            self.assertNotIn(b"record_decision", b"".join(preview[key].values()))
+
+    def test_public_config(self):
+        url = "https://pm.service.org/mcp"
+        for invalid in (
+            "http://pm.service.org/mcp",
+            "https://127.0.0.1/mcp",
+            "https://localhost/mcp",
+            "https://example.org/mcp",
+            "https://user@pm.service.org/mcp",
+            url + "?key=x",
+            url + "#secret",
+        ):
+            with self.assertRaises(ValueError):
+                editions.connection({"url": invalid})
+        for invalid in ({"url": url, "headers": {}}, {"url": url, "tokenUrl": url}):
+            with self.assertRaises(ValueError):
+                editions.connection(invalid)
+        for private in (False, True):
+            config = {"url": url}
+            if private:
+                for field in ("tokenUrl", "authorizationUrl", "registrationUrl"):
+                    config[field] = "https://auth.service.org/" + field
+            files = dict(editions.variants(package.ROOT, self.original, config, preview=False))
+            both = files["codex-connected"]
+            self.assertEqual(both[".mcp.json"], files["mcp-only"][".mcp.json"])
+            server = json.loads(both[".mcp.json"])["mcpServers"]["decision_intelligence"]
+            self.assertEqual(
+                server["extensions"]["com.openai"]["auth"]["type"], "mixed" if private else "none"
+            )
+            self.assertEqual(b"record_decision" in b"".join(both.values()), private)
+            self.assertNotIn("skills", json.loads(files["mcp-only"][".codex-plugin/plugin.json"]))
+
+    def test_deterministic(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            out = Path(tmp)
+            package.build(out)
+            first = {f.name: f.read_bytes() for f in out.iterdir()}
+            package.build(out)
+            self.assertEqual(first, {f.name: f.read_bytes() for f in out.iterdir()})
+
+    def test_edition_tags(self):
+        index = {"skills": {"tag": "skills/v1.2.0"}, "preview": {"tag": None}}
+        self.assertEqual(
+            release.edition_refs("abc", index, ["skills", "skills"]),
+            ["abc:refs/tags/skills/v1.2.0"],
+        )
+        for key in ("preview", "unknown"):
+            with self.assertRaises(ValueError):
+                release.edition_refs("abc", index, [key])
+        with patch.object(release, "guard"), patch.object(release, "github") as remote:
+            with self.assertRaises(ValueError):
+                release.publish("abc", "1.2.0", [Path("local-preview-1.2.0.zip")], None)
+            remote.assert_not_called()
+
+    def test_public_build_has_no_preview(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            out = Path(tmp)
+            package.build(out, preview=False)
+            index = package.read_json(out / "editions.json")
+            self.assertFalse(list(out.glob("*preview*")))
+            self.assertTrue(all(info["tag"] for info in index.values()))
+            self.assertIn("server", index)
+            self.assertIn("agensi-free", index)
+
+    def test_tags_require_verified_download(self):
+        sha = "e" * 40
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            out = Path(tmp)
+            note = out / "RELEASE.md"
+            index = out / "editions.json"
+            index.write_text(json.dumps({"skills": {"tag": "skills/v1.2.0"}}))
+
+            def remote(*args):
+                if args[:2] == ("release", "download"):
+                    (Path(args[-1]) / index.name).write_bytes(index.read_bytes())
+                return ""
+
+            with (
+                patch.object(release, "guard"),
+                patch.object(release, "github", side_effect=remote) as api,
+                patch.object(release, "output", return_value="") as git,
+            ):
+                release.publish(sha, "1.2.0", [index], note, ["skills"])
+                git.assert_called_with(
+                    "git", "push", "--atomic", "origin", sha + ":refs/tags/skills/v1.2.0"
+                )
+                api.reset_mock()
+                git.return_value = "existing"
+                with self.assertRaises(ValueError):
+                    release.publish(sha, "1.2.0", [index], note, ["skills"])
+                api.assert_not_called()
