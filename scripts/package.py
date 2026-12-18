@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "pm-unknown-unknowns"
 PLUGIN = ROOT / "plugins" / NAME
-SKILLS = (NAME, "product-xray", "discovery-workbench")  # Reviewed inventory
+SKILLS = ("product-decision", NAME, "product-xray", "discovery-workbench")  # Reviewed inventory
 OUT = ROOT / "dist"
 
 

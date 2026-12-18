@@ -90,9 +90,9 @@ def notes(root, target):
     require(history.startswith(f"# Changelog\n\n## {target} — "), "Changelog version mismatch")
     body = history.split("\n", 3)[3].split("\n## ", 1)[0].strip()
     require(body, "Missing changelog summary")
-    return (f"{body}\n\n[Installation]({URL}/tree/v{target}#install-from-github) · "
+    return (f"{body}\n\n[Installation]({URL}/tree/v{target}#install) · "
             f"[Case study]({URL}/tree/v{target}/examples/contract-review)\n\n"
-            "Verify the OpenAI and Claude ZIPs with SHA256SUMS.\n")
+            "Verify both plugin archives with SHA256SUMS.\n")
 
 
 def snapshot(dest, words, reviewed=None):

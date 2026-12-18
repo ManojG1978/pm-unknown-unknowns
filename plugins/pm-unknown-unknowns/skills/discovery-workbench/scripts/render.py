@@ -47,11 +47,17 @@ def validate(data):
         require(item["kind"] in ("risk", "opportunity"), f"{key} invalid kind")
         start = ""
         for event in item["history"]:
-            fields(event, "date status owner review evidence decision note")
+            keys = "date status owner review evidence decision note"
+            if isinstance(event, dict) and "follow_up" in event:
+                keys += " follow_up"
+            fields(event, keys)
             start_date = day(event["date"])
             require(start <= start_date <= end, f"{key} event outside timeline")
             start = start_date
             review = day(event["review"])
+            if "follow_up" in event:
+                require(event["status"] == "closed" and day(event["follow_up"]) > start,
+                        f"{key} follow-up requires a closed decision and a later date")
             if event["status"] == "closed":
                 require(review == start and event["decision"] in ("changed", "retained"),
                         f"{key} closure needs a decision and matching review date")
@@ -80,18 +86,44 @@ def row(label, value):
     return f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
 
 
-def render(data):
+def review_date(event):
+    return event.get("follow_up") if event["status"] == "closed" else event["review"]
+
+
+def agenda(data, previous):
+    prior = {item["id"]: len(item["history"]) for item in previous["findings"]} if previous else {}
+    entries = []
+    for item in data["findings"]:
+        current = item["history"][-1]
+        due = review_date(current)
+        flags = []
+        if due and due <= data["as_of"]:
+            flags.append("overdue" if due < data["as_of"] else "today")
+        if "follow_up" in current:
+            flags.append("follow-up")
+        if previous:
+            if item["id"] not in prior:
+                flags.append("new")
+            elif len(item["history"]) > prior[item["id"]]:
+                flags.append("updated")
+        entries.append((due, item, flags))
+    return sorted(entries, key=lambda entry: (entry[0] is None, entry[0] or "", entry[1]["id"]))
+
+
+def render(data, previous=None):
     cards = []
     counts = Counter()
-    for item in data["findings"]:
+    entries = agenda(data, previous)
+    for due, item, tags in entries:
         current = item["history"][-1]
         status = current["status"]
         kind = item["kind"]
-        overdue = status != "closed" and current["review"] < data["as_of"]
         counts[status] += 1
         counts["changed"] += current["decision"] == "changed"
-        counts["overdue"] += overdue
-        flags = "overdue" if overdue else ""
+        counts.update(tags)
+        flags = " · ".join(tag for tag in tags if tag != "follow-up")
+        when = "Follow-up" if "follow_up" in current else "Review"
+        timing = f"{when} {due}" if due else f"Closed {current['date']}"
         body = "".join(row(label, item[field]) for label, field in (
             ("Baseline", "baseline"), ("Signal", "signal"), ("Hypothesis", "hypothesis"),
             ("Rival", "rival"), ("Test", "test"), ("If supported", "if_supported"),
@@ -100,16 +132,28 @@ def render(data):
         for event in reversed(item["history"]):
             timeline += "<section><h3>" + escape(" · ".join(
                 event[k] for k in ("date", "status", "decision"))) + "</h3><dl>"
-            timeline += "".join(row(k.title(), event[k]) for k in
-                                ("owner", "review", "evidence", "note")) + "</dl></section>"
-        cards.append(f'''<details data-tags="{kind} {status} {flags} {current['decision']}">
+            timeline += "".join(row(k.replace("_", " ").title(), event[k]) for k in
+                                ("owner", "review", "follow_up", "evidence", "note")
+                                if k in event) + "</dl></section>"
+        cards.append(f'''<details data-tags="{kind} {status} {' '.join(tags)} {current['decision']}">
 <summary><span class="{kind}">{kind}</span> {escape(item['area'])} / {item['id']}
 <strong>{escape(item['question'])}</strong>
-{status} · {escape(current['owner'])} · Review {current['review']} <b>{flags}</b></summary>
+{status} · {current['decision']} · {escape(current['owner'])} · {timing} <b>{flags}</b></summary>
+<p><strong>Latest note</strong> · {escape(current['note'])}</p>
 <dl>{body}</dl><h2>Decision history</h2>{timeline}</details>''')
     stats = "".join(f'<div><strong>{counts[k]}</strong>{k}</div>'
                     for k in ("active", "queued", "overdue", "closed", "changed"))
     title = escape(data["title"])
+    next_date = entries[0][0]
+    if counts["overdue"] or counts["today"]:
+        lead = f'{counts["overdue"]} overdue · {counts["today"]} due today'
+    else:
+        lead = f"Next review {next_date}" if next_date else "No reviews scheduled"
+    changes = filters = ""
+    if previous:
+        changes = (f'<p>Since the {previous["as_of"]} snapshot · {counts["new"]} new · '
+                   f'{counts["updated"]} updated</p>')
+        filters = "<option>new</option><option>updated</option>"
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -127,14 +171,18 @@ summary{{cursor:pointer}}summary strong{{display:block;font-size:1.2rem;margin:.
 span{{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;color:#006a5b}}b,.risk{{color:#a13d16}}
 dl>div{{display:grid;grid-template-columns:9rem 1fr;padding:.6rem 0;border-top:1px solid #e1e8e6}}dt{{font-weight:650}}dd{{margin:0}}
 section{{border-left:3px solid #39817b;padding-left:1rem}}
-@media(max-width:600px){{dl>div{{display:block}}article{{font-size:.8rem;padding:.5rem .2rem}}}}
+@media(max-width:600px){{dl>div{{display:block}}article{{font-size:.8rem;padding:.5rem .2rem;grid-template-columns:repeat(3,1fr)}}}}
 </style>
 <main><header>Discovery Workbench <time>{data['as_of']}</time></header>
 <h1>{title}</h1><article aria-label="Snapshot totals">{stats}</article>
-<nav><input type="search" aria-label="Search findings" placeholder="Search findings and evidence">
+<h2>{lead}</h2>
+<p>Scheduled follow-ups on closed decisions · {counts["follow-up"]}</p>
+{changes}
+<nav><input type="search" aria-label="Search findings" placeholder="Search evidence">
 <select aria-label="Filter findings"><option value="">All findings</option>
 <option>risk</option><option>opportunity</option><option>active</option><option>queued</option>
-<option>overdue</option><option>closed</option><option>changed</option><option>retained</option></select>
+<option>overdue</option><option>today</option><option>follow-up</option>{filters}
+<option>closed</option><option>changed</option><option>retained</option></select>
 <output aria-live="polite">{len(cards)} shown</output></nav>
 {''.join(cards)}</main>
 <script>
@@ -169,10 +217,11 @@ def main():
     args = parser.parse_args()
     try:
         data = read(args.snapshot)
-        if args.previous:
-            compare(read(args.previous), data)
+        previous = read(args.previous) if args.previous else None
+        if previous:
+            compare(previous, data)
         require(args.output.suffix.lower() == ".html", "Choose a new .html file")
-        page = render(data).encode("utf-8")
+        page = render(data, previous).encode("utf-8")
         with args.output.open("xb") as output:
             output.write(page)
     except (ValueError, OSError, RecursionError) as error:

@@ -32,7 +32,8 @@
           "review": "2026-05-11",
           "evidence": "Follow-up F, 6–8 May. Recipients marked 6/8 incomplete batches complete, 3/4 at each speed. G, 11 May. Product lead paused rollout pending original count and explicit exception disposition at export.",
           "decision": "changed",
-          "note": "The rollout decision changed. The risk persists. Side processes were excluded and only two staff played recipients. Revisit safeguards on 18 May."
+          "follow_up": "2026-05-18",
+          "note": "The rollout decision changed. The risk persists. Side processes were excluded and only two staff played recipients. Proposed for the 18 May review. Product lead to check whether every file has a visible disposition."
         }
       ]
     },
