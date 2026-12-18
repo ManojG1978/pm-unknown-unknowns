@@ -60,6 +60,8 @@ In the [fictional contract review case](examples/contract-review/README.md), all
 
 [Run the local dashboard](examples/contract-review/README.md#open-the-interactive-example) and filter by **follow-up**. The rollout decision is closed. The team still owes a check that every file can be accounted for. With a previous snapshot, **updated** shows new history and **changed** identifies human decisions that departed from the original plan.
 
+<a id="install-from-github"></a>
+
 ## Install
 
 Use a host with plugin support and permission to add a community marketplace. Choose the command block for the executable you use. Restart the session afterwards and try the launch prompt above.

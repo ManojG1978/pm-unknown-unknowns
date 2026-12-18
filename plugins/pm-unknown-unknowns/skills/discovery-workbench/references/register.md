@@ -36,6 +36,8 @@ Use a unique ID of ASCII letters, digits, hyphens or underscores. kind is risk o
 
 Advance as_of and append dated history entries in chronological order through that date. Keep all prior entries, fields, IDs and the title unchanged. For revised predictions add a new ID referencing the old one. To reopen a closed finding append a pending event with reasons. Changed counts reflect the latest state per finding. Never encode raw customer data.
 
+For example, reserving staff time for training leaves a proposed onboarding redesign pending. A dated decision to keep the old onboarding flow for the next release can count as retained if keeping it was the recorded baseline. The quality of the old flow remains a separate question.
+
 ## A decision can close before the risk does
 
 On a closed event only, add an optional `"follow_up": "2026-05-18"` for a safeguard review after the event date. Keep `review` equal to the closure date. In `note`, specify what remains unresolved, who will check it and whether the date is proposed. Earlier renderers reject the extra field. The current renderer accepts older snapshots unchanged.

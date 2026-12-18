@@ -2,7 +2,16 @@
 
 ## 1.1.0 — 2026-12-18
 
-Add Product Decision for prioritization and launch calls, strengthen evidence checks, and track follow-ups after decisions close. Includes six fictional decisions and an expanded rollout replay.
+**Which project gets the only slot, and what evidence would change the call?** Start with `$product-decision` or `/pm-unknown-unknowns:product-decision` and bring the options, deadline and one constraint.
+
+- **Product Decision** compares what each option gains and gives up. It checks experiment results against the original launch criteria.
+- **PM Unknown Unknowns** separates decisions that can move independently. A rollout pause can leave a funding choice open.
+- **Product X-Ray** checks who disappears from a metric and calculates how much two groups could overlap when individual records cannot be linked.
+- **Discovery Workbench** shows new and updated findings since the previous snapshot. A closed decision can still have a safeguard due for review.
+
+Try [six fictional product decisions](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.1.0/examples/decisions.md) or replay the rollout case across all four skills.
+
+**Upgrading from 1.0.0** — Existing snapshots work unchanged. Update the renderer before opening a snapshot that uses the new optional `follow_up` field. Review dates use the snapshot day. The dashboard sends no reminders.
 
 ## 1.0.0 — 2026-12-16
 

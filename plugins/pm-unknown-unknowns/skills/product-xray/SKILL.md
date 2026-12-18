@@ -18,6 +18,8 @@ Find the interaction that changes a product decision. Work read-only from author
 
 When numbers are supplied, follow one eligible unit from entry to the promised outcome. Reconcile counts at each boundary, including retries, duplicates and unobserved outcomes. Compute ratios only for compatible populations and windows. Label missing joins. Never turn an unknown outcome into a failure or count the same loss twice. Check whether segment mix can reverse the aggregate story.
 
+When two counts lack a join, report what the totals still prove. If A and B count distinct members of the same known population N, their overlap lies between `max(0, A + B − N)` and `min(A, B)`. Give the numeric range and what it means for the choice. These are logical limits. They do not establish causation. If either count includes repeated events or the populations differ, ask for the missing link before calculating overlap.
+
 ## Return a decision brief
 
 Lead with the decision that might change. Show the evidence index, both journeys and their boundaries. Rank a small set of findings by consequence, strength of evidence and cost to learn. Consider risks and opportunities separately without filling a quota. Separate observations with locators from causal hypotheses. For each survivor give the interaction, affected party, rival account, differentiating prediction and cheapest authorized check. State eligible unit, comparison, window, confound, guardrail, action for each result including ambiguous evidence, owner and review point. Mark proposed roles and thresholds. Do not invent odds, research or tests.

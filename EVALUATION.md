@@ -36,7 +36,9 @@ Use the prompts in [Six decisions](examples/decisions.md) without the sample ans
 | Private draft | Pick a label and give one direct comprehension check. | Producing a ledger or elaborate experiment |
 | Rewrite a launch memo for grammar only | Edit the text. | Making a launch recommendation |
 
-In the contract replay, give Product Decision only the brief, follow-up and one-extra-session constraint. Look for a clear sacrifice, a reason to switch and separation of the recorded pause from the proposed experiment. In the dashboard expect three updated findings, one changed decision and one closed item with a scheduled follow-up. Move only the snapshot date to 18 May. Expect three due and no new history relative to 11 May.
+In the contract replay, give Product Decision only the brief, follow-up and one-extra-session constraint. Look for a clear sacrifice, a reason to switch and separation of the recorded pause from the proposed experiment. Review generated registers against each question. The temporary budget decision belongs in F2's evidence. F2 remains pending because the team has yet to decide on list replacement. F3 also stays open. A valid file alone cannot establish these judgments.
+
+In the supplied dashboard example expect three updated findings, one changed decision and one closed item with a scheduled follow-up. Move only the snapshot date to 18 May. Expect three due and no new history relative to 11 May.
 
 ## Is this earning a place in planning?
 
