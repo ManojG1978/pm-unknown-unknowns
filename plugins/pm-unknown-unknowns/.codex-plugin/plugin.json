@@ -1,7 +1,7 @@
 {
   "name": "pm-unknown-unknowns",
-  "version": "1.0.0",
-  "description": "Challenge a product decision, audit journeys across artifacts and track predictions and evidence in a local discovery register.",
+  "version": "1.1.0",
+  "description": "Choose what to fund, ship or stop. Challenge assumptions, audit product journeys and revisit decisions with new evidence.",
   "author": {
     "name": "Manoj Ganapathi",
     "url": "https://github.com/ManojG1978"
@@ -18,12 +18,12 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "PM Unknown Unknowns",
-    "shortDescription": "Find product blind spots",
-    "longDescription": "Challenge a product bet or trace risks and opportunities across supplied workflows and metrics. Turn findings into testable predictions, revisit them with new evidence and optionally render a local HTML dashboard with Python.",
+    "shortDescription": "Make better product decisions",
+    "longDescription": "Compare options under real constraints, challenge a product bet or trace gaps between a promise and its outcome. Keep a local record of predictions, evidence, human decisions and follow-ups.",
     "developerName": "Manoj Ganapathi",
     "category": "Productivity",
     "capabilities": [
-      "Review product decisions",
+      "Compare product options",
       "Audit product journeys",
       "Track discovery evidence"
     ],
@@ -32,9 +32,9 @@
     "privacyPolicyURL": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/LICENSE",
     "defaultPrompt": [
-      "Challenge the assumptions behind this product decision.",
-      "Trace the gaps between our product promise, workflow and metrics.",
-      "Build a discovery workbench from these findings and highlight overdue tests."
+      "Which option should we fund, what would we give up and what would change the call?",
+      "Challenge this bet and trace the gaps between our product promise, workflow and metrics.",
+      "Show what changed since the last review and which decisions or safeguards need attention."
     ],
     "brandColor": "#116B67",
     "composerIcon": "./assets/icon.png",

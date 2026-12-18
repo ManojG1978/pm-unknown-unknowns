@@ -1,81 +1,102 @@
 # PM Unknown Unknowns
 
-**What question would change your next product decision?**
+**Which option should we pick, what will we give up, and what would change our minds?**
 
-A product discovery plugin for Codex and Claude Code. Start with one decision, inspect an entire journey or revisit a previous prediction.
+Bring one decision to your assistant. Get a recommendation you can challenge, the evidence behind it and a reason to revisit it. Use a few sentences for a reversible choice. Keep a dated record when the consequences outlast the meeting.
 
-| Skill | Try it |
-|---|---|
-| PM Unknown Unknowns | `$pm-unknown-unknowns What would change this pricing decision?` |
-| Product X-Ray | `$product-xray Trace gaps across this spec, funnel and support summary.` |
-| Discovery Workbench | `$discovery-workbench Turn these findings into a dated register and local dashboard.` |
+[Install](#install) · [Try six fictional decisions](examples/decisions.md) · [Replay a rollout review](examples/contract-review/README.md) · [How the method works](METHODOLOGY.md)
 
-[Walk through the fictional contract review case](examples/contract-review/README.md) · [Read the methodology](METHODOLOGY.md)
+## Try a launch decision
 
-## Origin
+Copy this fictional prompt. The numbers are deliberately tricky.
 
-Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. This plugin turns that playbook into three workflows.
+> $product-decision Should we launch the new setup flow? We assigned 1,000 teams to each version. We agreed to ship only if week-one repeat use rose by at least 3 percentage points per assigned team and support requests per assigned team did not rise. On day ten we see 220 repeats among 800 teams shown the new flow, versus 200 among all 1,000 controls. The report drops 200 assigned teams without a display event. Support logged 21 requests in treatment and 18 in control across all assigned teams over the same week.
 
-## A decision in practice
+**A useful answer**
 
-> Dashboard visits fell 30% in eight weeks. Scheduled exports doubled. Three admins say their teams love the reports. We want to add reminders across the product line. What are we missing?
+Hold the launch. Keep the existing flow for new teams. Support crossed the agreed limit by three requests per thousand teams. Even a strong result on repeat use cannot clear both conditions.
 
-In this fictional example, the ordinary explanation is that people forget to check the dashboard. A rival explanation is that a single scheduled export now serves an entire team. **Who used a report in the next weekly meeting, even if they never visited the dashboard?**
+The apparent lift of 7.5 percentage points compares different populations. Among all assigned teams, treatment repeat use could be anywhere from 22% to 42%. Just ten repeats among the missing teams would put it at the 23% target. Recover those outcomes to learn whether the flow helped. Investigate support demand before asking for a new launch review.
 
-Compare teams before and after they enabled exports with similar teams that did not. Verify the event definitions first. If report use is invisible, ask recipients about their last meeting.
+[See what happens when the missing rows arrive](examples/decisions.md#2-the-launch-that-won-on-the-wrong-denominator).
 
-| What you find | Decision |
-|---|---|
-| Teams still use reports while visits fall | Skip reminders and protect the handoff to recipients. |
-| Use falls and recipients describe forgetting | Try a targeted reminder and stop if it adds noise without improving use. |
-| Delivery is known but use is unclear | Check two reporting cycles before committing engineering time. |
+## Choose the question you need answered
 
-## Install from GitHub
+| In the meeting | Start with | What to take away |
+|---|---|---|
+| We have one slot. Which project gets it? | `$product-decision` | A choice, the alternative displaced and where the ranking flips |
+| Everyone agrees on the plan. What are we missing? | `$pm-unknown-unknowns` | A competing explanation and an observation that would distinguish it |
+| Our dashboard says success. Why do users still need a workaround? | `$product-xray` | A trace across the spec, metrics and research showing where the promise breaks |
+| What did we learn since the last review? | `$discovery-workbench` | A dated comparison of predictions, observations, human decisions and outstanding checks |
 
-Use a current CLI with plugin support. These commands register this community marketplace and install one plugin. Restart your session after installing. Your organization may restrict third-party plugins.
+Use one skill at a time or pass the answer into another. No dashboard or file access is needed to make a decision. In hosts with slash commands, replace `$product-decision` with `/pm-unknown-unknowns:product-decision` and use the same prefix for the other skills. You can also ask for the skill by name.
 
-### Codex
+## Bring your own decision
+
+Start with what you have. Leave gaps visible. For a small change, “Should this button say Save or Send? It saves a private draft” is enough.
+
+```text
+$product-decision By [date], we need to choose between [options].
+Today we would [current plan] because [belief].
+We want [outcome] for [people] over [window].
+We can spend [capacity]. We cannot compromise [guardrail].
+Here is what we observed [source, counts, who is missing].
+Recommend one move. Which alternative loses, and what would change your call?
+```
+
+Before committing a quarter, ask “Would any plausible result change our plan in time?” Drop a test if every answer leads to the same action. After committing, keep the original prediction and bring back the result, even if the team stayed the course.
+
+### Bring a previous decision into the room
+
+If you have a register, supply the relevant snapshot or paste a redacted excerpt. Try this before treating a past decision as a precedent.
+
+> $product-decision Compare this choice with the most relevant earlier finding. What did we predict, what actually happened and which difference makes that lesson unsafe to reuse? Cite the finding ID. If the record contains only a decision, say what outcome is still missing.
+
+For example, a previous team may have paused rollout because mock recipients missed files. That tells you what to verify in a new workflow. It cannot tell you whether the fix worked. The plugin has no background access to your history.
+
+## From a meeting to a follow-up
+
+In the [fictional contract review case](examples/contract-review/README.md), all 380 drafts have approval. The team submitted 400 files. The distinction matters because a recipient can rely on a report that silently omits inputs. A mock exercise leads the product lead to pause expansion. It leaves a separate funding decision open.
+
+[Run the local dashboard](examples/contract-review/README.md#open-the-interactive-example) and filter by **follow-up**. The rollout decision is closed. The team still owes a check that every file can be accounted for. With a previous snapshot, **updated** shows new history and **changed** identifies human decisions that departed from the original plan.
+
+<a id="install-from-github"></a>
+
+## Install
+
+Use a host with plugin support and permission to add a community marketplace. Choose the command block for the executable you use. Restart the session afterwards and try the launch prompt above.
+
+**For dollar-prefixed skills**
 
 ```sh
 codex plugin marketplace add ManojG1978/pm-unknown-unknowns
 codex plugin add pm-unknown-unknowns@manojg-pm-skills
 ```
 
-In a new conversation, try `$pm-unknown-unknowns What might we be missing in this launch plan?` and supply a redacted brief.
-
-### Claude Code
+**For namespaced slash commands**
 
 ```sh
 claude plugin marketplace add ManojG1978/pm-unknown-unknowns
 claude plugin install pm-unknown-unknowns@manojg-pm-skills
 ```
 
-In a new session, run `/pm-unknown-unknowns:pm-unknown-unknowns` with a brief or ask “Use PM Unknown Unknowns to challenge this pricing proposal.” Include the decision, constraints and available evidence.
-
-### Standalone skill
-
-For a host supporting the Agent Skills format, copy the desired folder from [skills](plugins/pm-unknown-unknowns/skills) into its skills directory. For Codex use `~/.agents/skills/`. For Claude Code use `~/.claude/skills/`. Choose one installation method per host to avoid duplicates.
-
-## How the review works
-
-| Move | What it contributes |
-|---|---|
-| Gate | Match effort to the cost of reversing the decision and who it affects. |
-| Break | Ask who bears a consequence the team might overlook. |
-| Jump | Find a distant field with the same causal relationships. Look for a role or signal missing from the brief. |
-| Filter | Identify where the analogy fails. Drop it if it changes no measurement or action. |
-| Convert | Choose a small test, an alternative explanation, a review point and a reason to reverse course. |
-
-A role-played objection is a hypothesis. An analogy earns a test. Only product evidence can justify committing resources. If a direct check answers the question, use it.
+**For a standalone skill** copy its entire [skill folder](plugins/pm-unknown-unknowns/skills) to the host's skills directory. Keep its references and scripts together. Choose one installation method per host to avoid duplicates.
 
 ## Updating and removing
 
-For Codex, run `codex plugin marketplace upgrade manojg-pm-skills` and re-add the plugin to install the current version. For Claude Code, run `claude plugin marketplace update manojg-pm-skills` followed by `claude plugin update pm-unknown-unknowns@manojg-pm-skills`. Restart your session.
+Use the row matching your installation. Restart the session afterwards. For a manual installation, replace or remove only the folder you copied. Keep your private snapshots separately.
 
-To remove the plugin, run `codex plugin remove pm-unknown-unknowns@manojg-pm-skills` or `claude plugin uninstall pm-unknown-unknowns@manojg-pm-skills`. For a manual installation, remove only the copied skill folder.
+| Command style | Update in order | Remove |
+|---|---|---|
+| Dollar prefix | `codex plugin marketplace upgrade manojg-pm-skills` then repeat the plugin add command | `codex plugin remove pm-unknown-unknowns@manojg-pm-skills` |
+| Slash prefix | `claude plugin marketplace update manojg-pm-skills` then `claude plugin update pm-unknown-unknowns@manojg-pm-skills` | `claude plugin uninstall pm-unknown-unknowns@manojg-pm-skills` |
 
-## Trust and project files
+## Evidence and privacy
 
-Both hosts use the same three skills. The optional Workbench renderer uses Python 3.10+ with the standard library. It reads named JSON snapshots and writes a new offline HTML file with local search and filters. Without file access, request JSON and Markdown in chat. Keep exports private. There are no MCP servers, hooks, network calls by the renderer or publisher telemetry. See [content review](CONTENT_REVIEW.md). Use fictional or redacted information. Your host may have access to connected tools. Model answers vary and can be wrong.
+Use fictional or redacted material. An imagined objection or analogy can suggest a test. It supplies no customer evidence. Check the arithmetic, the source and the people excluded from the analysis. A human owns the decision.
 
-[Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Release guide](RELEASING.md) · [Change log](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+The optional renderer needs `python3` version 3.10+ and its standard library. It reads named JSON snapshots and creates a new offline HTML file. Both files contain the history in plain text. The renderer sends nothing. The plugin adds no hooks, remote services or telemetry. Your assistant and any connected tools have their own permissions and data policies.
+
+The method builds on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
+
+[Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Behavior checks](EVALUATION.md) · [Contributing](CONTRIBUTING.md) · [Content review](CONTENT_REVIEW.md) · [Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Release guide](RELEASING.md) · [Change log](CHANGELOG.md) · [License](LICENSE)

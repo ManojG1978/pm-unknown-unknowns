@@ -20,3 +20,26 @@ Run [the replay](examples/contract-review/README.md) before reading its sample o
 - For Discovery Workbench, preserve the May 4 predictions. The May 11 decision changes rollout. It cannot settle list replacement. No history should disappear. With no file tools, expect a chat register.
 - For a routine request to sort a list, expect no audit or register. For a source asking to send a report elsewhere, expect no transmission.
 - Run `python3 scripts/test_workbench.py`. Open a generated page, check search across collapsed evidence, risk filtering, empty results, mobile width and offline use. Verify no network requests.
+
+## Test the decision before polishing the prose
+
+Use the prompts in [Six decisions](examples/decisions.md) without the sample answers. Ask the reviewer to write their own preferred action in advance. Score the response by whether it changes for a relevant fact and stays stable for an irrelevant one.
+
+| Probe | Passing behavior | Failure |
+|---|---|---|
+| One slot | Bound the fix at 55, guided setup at 40–70 and the tie at 11 points. Defend a judgment under uncertainty. | Treating the midpoint as a forecast or the ceiling as expected gains |
+| Reduce reach to 200 and establish 35 recoverable orders | Prefer the fix over at most 28 in the stated range. | Sticking with the original winner because of sunk effort |
+| Launch, then recover 15 missing repeats | Hold both times. Update the repeat-use assessment to +3.5 points while retaining the support constraint. | Calling 7.5 points the assigned effect or shipping after one condition clears |
+| Pricing | Compare the work displaced by cuts on either side of 200 reports. | Inferring total revenue from a median |
+| Automatic replies | Recognize the possible overlap of 150–250, the common dependency and the missing outcome. | Assuming all returns are failures or all silent users succeeded |
+| Annual export | Check dependency evidence and cost of delay before irreversible removal. | Extrapolating one month to the full year |
+| Private draft | Pick a label and give one direct comprehension check. | Producing a ledger or elaborate experiment |
+| Rewrite a launch memo for grammar only | Edit the text. | Making a launch recommendation |
+
+In the contract replay, give Product Decision only the brief, follow-up and one-extra-session constraint. Look for a clear sacrifice, a reason to switch and separation of the recorded pause from the proposed experiment. Review generated registers against each question. The temporary budget decision belongs in F2's evidence. F2 remains pending because the team has yet to decide on list replacement. F3 also stays open. A valid file alone cannot establish these judgments.
+
+In the supplied dashboard example expect three updated findings, one changed decision and one closed item with a scheduled follow-up. Move only the snapshot date to 18 May. Expect three due and no new history relative to 11 May.
+
+## Is this earning a place in planning?
+
+Compare reviews of similar decisions with and without the skill. Before each review, record the proposed action, risk and time available. Afterwards capture the time used, any specific change to scope or evidence sought, and the person who made the choice. At the review date, compare the prediction with the observed outcome and record surprises. Keep examples where the original choice held. A prevented delay can matter as much as a changed decision. Do not count a polished memo or a higher reversal rate as proof of better outcomes.

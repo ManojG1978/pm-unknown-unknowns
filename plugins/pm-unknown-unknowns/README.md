@@ -1,33 +1,38 @@
 # PM Unknown Unknowns
 
-Bring a product decision you are about to make. Include the facts you trust, what your team thinks is happening and what you would do next. The skill looks for an overlooked question that would change your plan. It can also tell you when a simple observation will settle the decision.
+Bring the choice you face, what you would do today and the constraint you cannot break. Ask for one recommendation and the observation that would reverse it.
 
-## Try it
+## Try a decision
 
-> We are considering charging by report instead of by seat. The buyer is a manager, but analysts run the reports. What might change after the switch? Give me a low-cost check before we change billing.
+> Use Product Decision. We have one slot to increase first orders this month. We can fix an error that affects 75 new shops, 20 of which order anyway. Or we can guide 500 shops through setup. We estimate a 12 percentage point lift in first orders for those 500. The work costs the same. Which should we fund?
 
-Look for who would change their behavior, the strongest competing explanation and a result that would make you reverse course. Treat the response as a hypothesis. Use anonymized inputs and keep the decision with a human.
+In this fictional case, guided setup projects 60 additional shops ordering. Even a perfect error fix could recover at most 55. The estimate carries the recommendation. Below 11 percentage points the fix could win, depending on how many orders it actually recovers. Ask how the team estimated the lift before funding the work.
 
-## Three skills
+## Four ways to use the plugin
 
-- PM Unknown Unknowns challenges one product bet.
-- Product X-Ray traces interactions across supplied workflows, metrics and reports.
-- Discovery Workbench turns findings into a dated JSON register and revisits them with new evidence.
+| Ask for | Use it when | Follow-up question |
+|---|---|---|
+| Product Decision | You must choose, launch, defer or stop | What am I giving up? |
+| PM Unknown Unknowns | A plan rests on an untested belief | What would we observe if our explanation were wrong? |
+| Product X-Ray | Several sources tell conflicting stories | Who drops out between entry and the reported outcome? |
+| Discovery Workbench | You have findings or a prior register | Which predictions were tested and which decisions changed? |
 
-When you request a dashboard, the assistant can save a new JSON snapshot and run the bundled Python 3.10+ script. It reads the selected JSON files and writes a new offline HTML page. Its inline JavaScript filters and searches locally. No packages are fetched and no data is sent by the renderer. Keep exports private. With no file tools, use the chat summary. There are no hooks or remote services. Your assistant's settings govern its own tools.
+For dollar-prefixed commands use `$product-decision`, `$pm-unknown-unknowns`, `$product-xray` or `$discovery-workbench`. For slash commands use `/pm-unknown-unknowns:product-decision` with the corresponding skill name after the colon.
 
-## Origin
+## Local review
 
-Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. This plugin turns that playbook into three workflows.
+Ask for a chat summary or request a new JSON snapshot and an offline HTML dashboard. Supply the prior snapshot to check history and see new or updated findings. Follow-ups can remain due after a human closes a decision. Dates use the snapshot day. No background job sends reminders.
 
-[Methodology](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/METHODOLOGY.md) · [Fictional case study](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/examples/contract-review/README.md)
+The renderer uses `python3` version 3.10+ with no extra packages. It reads only the selected snapshots, writes a new page and sends nothing. Search and filtering run locally. Keep exports private. Your assistant controls its own tools. Use redacted evidence and verify recommendations before acting.
 
-[Project and installation](https://github.com/ManojG1978/pm-unknown-unknowns) · [Privacy](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/PRIVACY.md) · [Support](https://github.com/ManojG1978/pm-unknown-unknowns/issues)
+Based on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
 
-## Claude Code installation
+[Install and update](https://github.com/ManojG1978/pm-unknown-unknowns#install) · [Worked decisions](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/examples/decisions.md) · [Rollout replay](https://github.com/ManojG1978/pm-unknown-unknowns/tree/main/examples/contract-review) · [Method](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/METHODOLOGY.md) · [Privacy](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/PRIVACY.md) · [Support](https://github.com/ManojG1978/pm-unknown-unknowns/issues)
+
+## Install with a slash command
 
 ```text
 /plugin install pm-unknown-unknowns --marketplace ManojG1978/pm-unknown-unknowns
 ```
 
-Start a fresh session and run `/pm-unknown-unknowns:pm-unknown-unknowns` followed by a brief. For the other workflows use `/pm-unknown-unknowns:product-xray` or `/pm-unknown-unknowns:discovery-workbench`.
+Start a fresh session and try the first prompt.

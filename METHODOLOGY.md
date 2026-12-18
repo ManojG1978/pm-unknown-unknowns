@@ -1,8 +1,17 @@
 # How to find a question worth asking
 
-Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. This plugin turns that playbook into three workflows. The audit, evidence register and synthetic scenarios are applications of the method. No external reading or account is needed to run it.
+Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. The plugin applies that playbook to four product workflows. The audit, evidence register and synthetic scenarios are applications of the method. No external reading or account is needed to run it.
 
 ## Start with the decision someone would make today
+
+A useful review changes the action, clarifies why the current action holds, or prevents a test whose answer cannot matter. Choose the shortest route that does one of those things.
+
+- **A reversible choice** needs a recommendation, one trade-off and a way to notice a mistake. If a button saves a private draft, label it accordingly. Check whether people still expect delivery.
+- **An allocation** needs a common outcome, a fixed window and the best use of the same capacity. In the [roadmap example](examples/decisions.md#1-one-slot-and-two-good-projects), even a perfect fix gains at most 55 first orders. A competing project reaching 500 shops needs an 11 percentage point gain to tie that ceiling. The estimate is uncertain. Its break-even point is calculable.
+- **A contested belief** needs an observation that distinguishes competing explanations. Use the five steps below when the direct check leaves a consequential question open.
+- **A return visit** needs the prediction as written before the result. Compare who actually participated, what changed and which outcomes had time to occur. Preserve what a human chose separately from what happened next.
+
+### Capture the baseline
 
 Write “We believe ___ because ___, so we will ___ unless ___.” Ask for the decision maker's actual view. Without that baseline, a surprising idea may be old news. Separate known issues, extensions and possible blind spots. Once you can name a missing fact, give it a test.
 
@@ -28,6 +37,7 @@ For a high-stakes choice, give independent reviewers the same neutral packet wit
 
 | Starting material | Skill | Useful output |
 |---|---|---|
+| Options competing for time, a rollout threshold or a reversible choice | Product Decision | A recommendation, sacrifice and reason to reconsider |
 | One bet or puzzling measurement | PM Unknown Unknowns | A rival explanation and a result that changes the bet |
 | Several artifacts or a whole journey | Product X-Ray | A trace from promise to outcome, including omissions, workarounds and recovery |
 | Findings or a previous review | Discovery Workbench | A dated register with explicit predictions, evidence and decision history |

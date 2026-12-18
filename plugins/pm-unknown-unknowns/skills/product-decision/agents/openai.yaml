@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Decision"
+  short_description: "Choose what to fund, ship, defer or stop"
+  default_prompt: "Use $product-decision to recommend one option, name what we give up and show what would change the call."
