@@ -62,6 +62,51 @@ In the [fictional contract review case](examples/contract-review/README.md), all
 
 <a id="install-from-github"></a>
 
+## Choose an edition
+
+The four skills work without a server. Start with a brief in chat. Add the calculator connection when comparing numbers often, or a local dashboard when you need a review file.
+
+| Goal | Choose | What leaves the conversation |
+|---|---|---|
+| Challenge a bet or run a review in chat | Text-only skills, free pack or script-free directory edition | No added tools. Save a snapshot yourself. |
+| Keep an offline dashboard | Community install below | Named local JSON and HTML files when requested |
+| Check the arithmetic repeatedly | MCP-only connection or connected skills | Tool arguments go to the configured server. Local previews use loopback. |
+| Revisit earlier decisions across sessions | Local process with a private journal, or hosted sign-in | Approved records go to local storage or the configured account. |
+
+The [release guide](RELEASING.md) maps ZIPs to their contents. Preview packages are for local testing. There is no public server bundled with the plugin.
+
+### When more buyers mean less revenue
+
+> We sell 100 plans a month at 50. At 40 we forecast 140 sales. Eighty current buyers might move to the new price. Should we launch?
+
+**Hold the broad rollout.** New sales rise from 5,000 to 5,600. Eighty switches cost 800, leaving a loss of 200 before costs. At 60 switches the entire gain disappears. Instead of asking prospective buyers alone, test how often existing buyers switch. Track refunds and support costs over the same window.
+
+> We also approved extra onboarding capacity because we expected those 140 sales. What should we reopen?
+
+Check which choices share the sales forecast. A pricing reversal puts the capacity decision back on the agenda. Only a documented staffing decision closes it. Keep its review date visible. With the optional journal, link the belief to both decisions, attach the contradictory evidence and ask for affected decisions. In chat, bring back the previous snapshot.
+
+### Try the calculators on your computer
+
+From a checkout with `uv` installed, start the [server](server/README.md) in one terminal.
+
+```sh
+cd server
+uv run --locked --no-dev python -m decision_mcp
+```
+
+In another terminal, register the local endpoint with a compatible client. For example, run `codex mcp add pm-decisions --url http://127.0.0.1:8000/mcp`. Start a fresh session and request `calculate_cannibalization` for the example above. Remove the connection with `codex mcp remove pm-decisions` and stop the server with Ctrl+C. Skip manual registration if using a connected package. Local defaults expose six calculators and save no records.
+
+### Keep a journal without hosting
+
+On a personal machine with POSIX permissions, let the client start a private process. From the repository root, choose this instead of the HTTP setup above.
+
+```sh
+uv sync --directory server --locked --no-dev
+codex mcp add pm-decisions -- uv run --directory "$PWD/server" --locked --no-dev python -m decision_mcp --stdio --local-journal
+```
+
+Start a fresh session. Try “Draft a decision record for the pricing pilot. Show me exactly what you would store before saving.” After approving, restart and ask “Find my pricing pilot and tell me which observation would reverse it.” Register only with a trusted client. The journal belongs to the operating system account and persists after removing the connection. See [storage and deletion](server/README.md#private-process-without-hosting).
+
 ## Install
 
 Use a host with plugin support and permission to add a community marketplace. Choose the command block for the executable you use. Restart the session afterwards and try the launch prompt above.
@@ -95,7 +140,7 @@ Use the row matching your installation. Restart the session afterwards. For a ma
 
 Use fictional or redacted material. An imagined objection or analogy can suggest a test. It supplies no customer evidence. Check the arithmetic, the source and the people excluded from the analysis. A human owns the decision.
 
-The optional renderer needs `python3` version 3.10+ and its standard library. It reads named JSON snapshots and creates a new offline HTML file. Both files contain the history in plain text. The renderer sends nothing. The plugin adds no hooks, remote services or telemetry. Your assistant and any connected tools have their own permissions and data policies.
+The optional renderer needs `python3` version 3.10+ and its standard library. It reads named JSON snapshots and creates a new offline HTML file. Both files contain the history in plain text. The renderer sends nothing. The community install adds no hooks, remote services or telemetry. For connected editions, inspect the endpoint and [privacy terms](PRIVACY.md) before sending data. Your assistant and any connected tools have their own permissions and data policies.
 
 The method builds on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
 

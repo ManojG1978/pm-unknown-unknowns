@@ -1,0 +1,175 @@
+"""Build each edition in memory from the reviewed skill and server inventories."""
+
+import copy
+import json
+import re
+from urllib.parse import urlsplit
+
+TOOLS = {
+    "product-decision": "Use compare_scenarios and analyze_sensitivity with absolute percentage points. Use calculate_break_even for contribution margin, calculate_cannibalization for switching and evaluate_experiment for missing outcomes. Explain bounds and uncertainty. Use record_decision only for a confirmed choice.",
+    "pm-unknown-unknowns": "Use bound_overlap to test cohort claims. Use register_assumption for a falsifiable belief linked to a saved decision and record_assumption_evidence for dated updates. Check assumption_dependencies before extrapolating.",
+    "product-xray": "Use bound_overlap for distinct members of the same population. Check shared or contradicted beliefs with assumption_dependencies and inspect their evidence with get_record. Flag gaps without claiming causality.",
+    "discovery-workbench": "Use search_decisions, list_reviews_due and get_record for history. Check find_similar_decisions for tag matches. Use record_decision_outcome for a review and record_assumption_evidence for a belief. Keep unresolved items scheduled. Use export_records page by page or delete_record for one exact record only on request. Journal entries are separate from register snapshots.",
+}
+SERVER_FILES = (
+    "pyproject.toml",
+    "uv.lock",
+    "Dockerfile",
+    ".dockerignore",
+    "README.md",
+    "decision_mcp/__init__.py",
+    "decision_mcp/app.py",
+    "decision_mcp/__main__.py",
+    "decision_mcp/calculations.py",
+    "decision_mcp/memory.py",
+)
+WORKBENCH = "skills/discovery-workbench/"
+
+
+def encoded(data):
+    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def chat_files(files):
+    result = {k: v for k, v in files.items() if k.endswith(".md") and k.startswith("skills/")}
+    skill = WORKBENCH + "SKILL.md"
+    text = result[skill].decode()
+    start = text.index("3. For requested file output")
+    end = text.index("4. Lead with", start)
+    result[skill] = (
+        text[:start]
+        .replace("create an offline review dashboard", "show a dated review in chat")
+        .replace(
+            "Check these judgments separately from file validation.",
+            "Verify each decision against its source.",
+        )
+        + "3. Show a dated review in chat with ID, question, status, evidence, decision, owner and next review. "
+        "Sort by due date, including closed follow-ups. On request include the complete JSON snapshot for private reuse. "
+        "Check dates, capacity and history against the supplied snapshot. Do not fetch software or claim automated validation or file creation.\n\n"
+        + text[end:]
+    ).encode()
+    reference = WORKBENCH + "references/register.md"
+    result[reference] = result[reference].replace(
+        b" Earlier renderers reject the extra field. The current renderer accepts older snapshots unchanged.",
+        b"",
+    )
+    return result
+
+
+def connection(config):
+    """Only reviewed public values can enter a client ZIP."""
+    if config is None:
+        return "http://127.0.0.1:8000/mcp", {"type": "none"}
+    if set(config) not in ({"url"}, {"url", "authorizationUrl", "tokenUrl", "registrationUrl"}):
+        raise ValueError("Expected a public URL and optionally all three OAuth endpoints")
+    for value in config.values():
+        parts = urlsplit(value)
+        host = parts.hostname or ""
+        if (
+            not re.fullmatch(r"https://[a-z0-9.-]+/[A-Za-z0-9._~/-]*", value)
+            or not re.fullmatch(r"(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,}", host)
+            or host.split(".")[-1]
+            in ("test", "localhost", "example", "invalid", "internal", "local")
+            or re.search(r"(^|\.)example\.(com|org|net)$", host)
+        ):
+            raise ValueError("Expected public HTTPS endpoints without credentials or placeholders")
+    if urlsplit(config["url"]).path != "/mcp":
+        raise ValueError("Server path must be /mcp")
+    if len(config) == 1:
+        return config["url"], {"type": "none"}
+    return config["url"], {
+        "type": "mixed",
+        "client": {"mode": "dcr"},
+        **{k: v for k, v in config.items() if k != "url"},
+    }
+
+
+def variants(root, files, config=None, preview=True):
+    def read(path):
+        file = root / path
+        if file.resolve() != file or not file.is_file():
+            raise ValueError(f"Unexpected source {path}")
+        return file.read_bytes()
+
+    codex = ".codex-plugin/plugin.json"
+    claude = ".claude-plugin/plugin.json"
+    manifest = json.loads(files[codex])
+    chat = chat_files(files)
+    pack = {**chat, "README.md": read("distributions/pack.md"), "LICENSE.md": files["LICENSE"]}
+    directory = json.loads(files[claude])
+    directory.update(
+        displayName=manifest["interface"]["displayName"],
+        documentationUrl=manifest["homepage"] + "/blob/main/distributions/directory.md",
+    )
+    yield (
+        "directory",
+        {
+            **chat,
+            "README.md": read("distributions/directory.md"),
+            ".claude-plugin/icon.png": files["assets/icon.png"],
+            claude: encoded(directory),
+            "LICENSE": files["LICENSE"],
+        },
+    )
+    yield "skills", {**chat, "LICENSE": files["LICENSE"]}
+    yield "agensi-free", pack
+    yield "server", {"LICENSE": files["LICENSE"], **{k: read("server/" + k) for k in SERVER_FILES}}
+
+    base = {
+        k: v.replace(b"a local review register", b"a dated review in chat")
+        if k.endswith(".yaml")
+        else v
+        for k, v in files.items()
+        if k.endswith(".yaml") or k in ("assets/icon.png", "LICENSE")
+    }
+    manifest["interface"]["longDescription"] = (
+        "Compare options, challenge assumptions and review the evidence in chat. Bring a dated snapshot to your next review."
+    )
+    yield "codex-skills", {**base, **chat, codex: encoded(manifest)}
+    if config is None and not preview:
+        return
+    url, auth = connection(config)
+    suffix = "-preview" if config is None else ""
+    base[".mcp.json"] = encoded(
+        {
+            "mcpServers": {
+                "decision_intelligence": {"url": url, "extensions": {"com.openai": {"auth": auth}}}
+            }
+        }
+    )
+    manifest["mcpServers"] = "./.mcp.json"
+    private = auth["type"] == "mixed"
+    description = "Calculate break-even, switching costs, overlap and experiment bounds."
+    if private:
+        description += " Sign in to save decisions and revisit shared assumptions."
+    manifest["description"] = description
+    manifest["interface"]["longDescription"] = description
+    tools = copy.deepcopy(manifest)
+    tools.pop("skills")
+    tools["name"] = "pm-decision-tools"
+    tools["interface"].update(
+        displayName="PM Decision Tools",
+        shortDescription="Test product assumptions",
+        capabilities=["Calculate decision thresholds", "Bound experiment outcomes"],
+        defaultPrompt=[
+            "How many new orders cover 900 in fixed costs with 12 contribution per order?"
+        ],
+    )
+    yield (
+        "mcp-only" + suffix,
+        {**{k: v for k, v in base.items() if not k.endswith(".yaml")}, codex: encoded(tools)},
+    )
+    instructions = read("distributions/connected.md").decode()
+    if not private:
+        instructions = (
+            instructions.split("For private history")[0]
+            + "Only anonymous calculations are available. Keep all reviews in chat.\n"
+        )
+    for skill, guide in TOOLS.items():
+        if not private:
+            guide = {
+                "product-decision": guide.split(" Use record_decision")[0],
+                "discovery-workbench": "Use evaluate_experiment only for comparable groups with complete guardrails.",
+            }.get(skill, guide.split(". ")[0] + ".")
+        chat[f"skills/{skill}/SKILL.md"] += ("\n" + instructions + "\n" + guide + "\n").encode()
+    yield "codex-connected" + suffix, {**base, **chat, codex: encoded(manifest)}

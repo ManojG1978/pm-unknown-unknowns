@@ -10,4 +10,6 @@ Open an issue describing a decision the skill mishandles. Use fictional examples
 
 ## Release
 
-Use the [release guide](RELEASING.md) to prepare both manifests, run local checks, publish verified release assets and update the two marketplace listings. Run `python3 scripts/release.py check` for a local rehearsal. Complete [content review](CONTENT_REVIEW.md) before merging changes into a branch tracked by a marketplace.
+Use the [release guide](RELEASING.md) to prepare both manifests, run local checks, publish verified release assets and review the selected distribution channels. Run `python3 scripts/release.py check` for a local rehearsal. Complete [content review](CONTENT_REVIEW.md) before merging changes into a branch tracked by a marketplace.
+
+For edition changes, edit the canonical skills and the transformations in `scripts/editions.py`. Keep private inputs out of test fixtures. Run `python3 -B -m unittest discover -s scripts`, then from `server/` run `uv run --locked python -B -m unittest discover -s tests`. The full release check also tests the extracted server. Use `python3 scripts/release.py check --public-only` from the root to verify the public output separately.

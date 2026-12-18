@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!uv.lock
+!decision_mcp/
+decision_mcp/*
+!decision_mcp/*.py

@@ -92,7 +92,7 @@ def notes(root, target):
     require(body, "Missing changelog summary")
     return (f"{body}\n\n[Installation]({URL}/tree/v{target}#install) · "
             f"[Case study]({URL}/tree/v{target}/examples/contract-review)\n\n"
-            "Verify both plugin archives with SHA256SUMS.\n")
+            "See editions.json for the archive inventory. Verify downloads with SHA256SUMS.\n")
 
 
 def snapshot(dest, words, reviewed=None):
@@ -142,27 +142,81 @@ def installs(root, target):
                         f"{cli} installed different content for {src.name}")
 
 
-def build(root, target, words):
+def install_edition(root, edition, files, version):
+    """Install exactly the generated package in a disposable local catalog."""
+    folder = root.parent / edition
+    source = folder / "plugins" / "preview"
+    name = json.loads(files[".codex-plugin/plugin.json"])["name"]
+    catalog = package.read_json(root / ".agents/plugins/marketplace.json")
+    entry, = catalog["plugins"]
+    entry["name"] = name
+    entry["source"]["path"] = "./plugins/preview"
+    config = folder / ".agents/plugins/marketplace.json"
+    config.parent.mkdir(parents=True)
+    config.write_text(json.dumps(catalog), encoding="utf-8")
+    for path, data in files.items():
+        (source / path).parent.mkdir(parents=True, exist_ok=True)
+        (source / path).write_bytes(data)
+    home = root.parent / (edition + "-home")
+    home.mkdir()
+    env = dict(os.environ, CODEX_HOME=str(home))
+    for args in (["marketplace", "add", str(folder)], ["add", f"{name}@{MARKET}"]):
+        subprocess.run(["codex", "plugin", *args], cwd=folder, env=env, check=True)
+    cache = home / "plugins/cache" / MARKET / name / version
+    for path, data in files.items():
+        require((cache / path).read_bytes() == data, f"Installed {edition} differs at {path}")
+
+
+def build(root, target, words, public=False):
     for path in MANIFESTS:
         require(package.read_json(root / path)["version"] == target, "Unexpected version")
     release_notes = notes(root, target)
     scan("RELEASE.md", release_notes.encode(), words)
     for cmd in ([sys.executable, "-B", "-m", "unittest", "discover", "-s", "scripts"],
-                [sys.executable, "-B", "scripts/package.py"],
+                [sys.executable, "-B", "scripts/package.py", *(["--public-only"] if public else [])],
                 ["claude", "plugin", "validate", ".", "--strict"],
                 ["claude", "plugin", "validate", str(PLUGIN), "--strict", "--profile", "directory"]):
         subprocess.run(cmd, cwd=root, check=True)
     installs(root, target)
     dist = root / "dist"
-    assets = [dist / f"{package.NAME}-{host}-{target}.zip" for host in ("openai", "claude")]
+    if public:
+        dist /= "public"
+    index = dist / "editions.json"
+    scan(index.name, index.read_bytes(), words)
+    manifest = package.read_json(index)
+    expected = {edition: (number, files) for edition, number, files in package.inventories(not public, root)}
+    require(set(manifest) == set(expected), "Wrong edition inventory")
+    assets = []
     sums = ""
-    for path in assets:
-        with ZipFile(path) as z:
-            for name in z.namelist():
-                data = z.read(name)
+    for edition, (number, files) in expected.items():
+        path = dist / f"{package.NAME}-{edition}-{number}.zip"
+        entry = manifest[edition]
+        digest = sha256(path.read_bytes()).hexdigest()
+        require(entry["file"] == path.name and entry["sha256"] == digest, "Edition digest drift")
+        require(not public or "preview" not in edition, "Local preview in public build")
+        with ZipFile(path) as archive:
+            require(archive.namelist() == sorted(files) == entry["members"], "Member drift")
+            for name, original in files.items():
+                data = archive.read(name)
                 scan(name, data, words)
-                require(data == (root / PLUGIN / name).read_bytes(), "Package content drift")
-        sums += f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
+                require(data == original, "Package content drift")
+            if edition in ("directory", "server"):
+                extracted = root.parent / ("extracted-" + edition)
+                archive.extractall(extracted)
+        if edition.startswith(("codex-", "mcp-only")):
+            install_edition(root, edition, files, number)
+        sums += f"{digest}  {path.name}\n"
+        assets.append(path)
+    subprocess.run(["claude", "plugin", "validate", str(root.parent / "extracted-directory"),
+                    "--strict", "--profile", "directory"], cwd=root, check=True)
+    server = root.parent / "extracted-server"
+    env = dict(os.environ, UV_CACHE_DIR=str(ROOT / ".local-check/uv-cache"))
+    for command in (["ruff", "check", "decision_mcp", str(root / "server/tests")],
+                    ["python", "-B", "-m", "unittest", "discover", "-s", str(root / "server/tests")]):
+        subprocess.run(["uv", "run", "--locked", "--python", "3.13", *command],
+                       cwd=server, env=env, check=True)
+    assets.append(index)
+    sums += f"{sha256(index.read_bytes()).hexdigest()}  {index.name}\n"
     checksum = dist / "SHA256SUMS"
     require(checksum.read_bytes() == sums.encode(), "Checksum mismatch")
     note = dist / "RELEASE.md"
@@ -190,8 +244,24 @@ def guard(sha, target):
             require(version(name[1:]) < version(target), f"Release must be newer than {name}")
 
 
-def publish(sha, target, assets, note):
+def edition_refs(sha, index, selected):
+    refs = []
+    for edition in sorted(set(selected)):
+        tag = index.get(edition, {}).get("tag")
+        require(tag and re.fullmatch(r"[a-z-]+/v[0-9]+\.[0-9]+\.[0-9]+", tag)
+                and tag.startswith(edition + "/") and "preview" not in edition,
+                "Unknown or preview edition")
+        refs.append(f"{sha}:refs/tags/{tag}")
+    return refs
+
+
+def publish(sha, target, assets, note, selected=()):
     guard(sha, target)
+    require(all("preview" not in p.name for p in assets), "Refusing local preview")
+    refs = edition_refs(sha, package.read_json(note.parent / "editions.json"), selected) if selected else []
+    if refs:
+        existing = output("git", "ls-remote", "--tags", "origin", *[r.split(":")[1] for r in refs])
+        require(not existing, "An edition tag already exists")
     tag = "v" + target
     # Creating the exact ref fails if another publisher has already taken it.
     github("api", "--hostname", "github.com", "-X", "POST", f"repos/{REPO}/git/refs",
@@ -208,6 +278,8 @@ def publish(sha, target, assets, note):
             require((Path(verify) / path.name).read_bytes() == path.read_bytes(),
                     f"Remote asset differs from {path.name}")
     print(f"Verified {tag} at {sha}")
+    if refs:
+        output("git", "push", "--atomic", "origin", *refs)
 
 
 def main():
@@ -216,11 +288,14 @@ def main():
     for mode in ("prepare", "check", "publish"):
         cmd = commands.add_parser(mode)
         cmd.add_argument("--exclude-file", type=Path, required=mode == "publish")
+        if mode == "check":
+            cmd.add_argument("--public-only", action="store_true")
         if mode != "check":
             cmd.add_argument("version")
         if mode == "prepare":
             cmd.add_argument("--summary", required=True)
         if mode == "publish":
+            cmd.add_argument("--edition-tags", nargs="+", default=[])
             cmd.add_argument("--reviewed", required=True, metavar="FULL_COMMIT_SHA")
     args = parser.parse_args()
     exclusions = args.exclude_file
@@ -240,8 +315,11 @@ def main():
         if args.mode == "publish":
             require(target == args.version, "Requested version differs from manifests")
             guard(args.reviewed, target)
-        assets, note = build(root, target, words)
+        public = args.mode == "publish" or getattr(args, "public_only", False)
+        assets, note = build(root, target, words, public)
         dest = ROOT / "dist" / ("v" + target)
+        if public:
+            dest /= "public"
         require(dest.resolve() == dest, "Invalid output path")
         dest.mkdir(parents=True, exist_ok=True)
         for path in assets + [note]:
@@ -257,7 +335,7 @@ def main():
                 shutil.copyfile(root / path, ROOT / path)
             print("Review the manifest and changelog changes before committing.")
         elif args.mode == "publish":
-            publish(args.reviewed, target, assets, note)
+            publish(args.reviewed, target, assets, note, args.edition_tags)
         else:
             print("Local checks only. Nothing published.")
 
