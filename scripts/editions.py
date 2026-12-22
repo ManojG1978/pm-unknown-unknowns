@@ -42,7 +42,7 @@ CHAT_STEPS = {
         "6. For requested file output",
         "7. **Recommend.**",
         "6. Show the areas, the matching table and each step of the arithmetic in chat. "
-        "On request include the complete JSON in [the census format](references/census.md) for private reuse. "
+        "On request include the complete JSON in the census format from this skill's references folder for private reuse. "
         + NO_FILES,
     ),
     "decision-tripwires": (
@@ -50,7 +50,7 @@ CHAT_STEPS = {
         "8. **Finish with one line.**",
         "7. Show the tripwires, readings and arithmetic in chat. If an earlier snapshot is supplied, check that no level, "
         "break point or earlier reading changed. "
-        "On request include the complete JSON in [the plan format](references/plan.md) for private reuse. "
+        "On request include the complete JSON in the plan format from this skill's references folder for private reuse. "
         + NO_FILES,
     ),
     "surprise-review": (
@@ -58,7 +58,7 @@ CHAT_STEPS = {
         "7. **Change one thing.**",
         "6. Show the forecasts, surprises and each step of the arithmetic in chat. If an earlier snapshot is supplied, "
         "check that no recorded forecast changed and none was added with an earlier date. "
-        "On request include the complete JSON in [the review format](references/review.md) for private reuse. "
+        "On request include the complete JSON in the review format from this skill's references folder for private reuse. "
         + NO_FILES,
     ),
 }
@@ -159,7 +159,8 @@ def variants(root, files, config=None, preview=True):
     directory = json.loads(files[claude])
     directory.update(
         displayName=manifest["interface"]["displayName"],
-        documentationUrl=manifest["homepage"] + "/blob/main/distributions/directory.md",
+        documentationUrl=manifest["homepage"]
+        + "/blob/codex/claude-directory-1.1.0/directory/pm-unknown-unknowns/README.md",
     )
     yield (
         "directory",

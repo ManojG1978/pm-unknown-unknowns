@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.2 — 2026-12-22
+
+**A second fix for the Claude directory edition.** The community editions behave as in 1.4.1.
+
+- The directory did not accept 1.4.1 because its guide linked to pages that the live version does not link to. The guide now uses only addresses already in the live version, and a new test keeps it that way.
+- Three skills in the text editions now name their references folder instead of linking a file, because a file name ending in `.md` can read as a web address.
+
 ## 1.4.1 — 2026-12-22
 
 **A fix for the text editions.** The community editions for both hosts behave exactly as in 1.4.0.

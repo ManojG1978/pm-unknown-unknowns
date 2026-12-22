@@ -14,6 +14,21 @@ import package
 import release
 
 
+REPO = "https://github.com/ManojG1978/pm-unknown-unknowns"
+# Addresses in the version now live in the Claude directory. Its review refuses an update that adds one.
+# Extend this only after a version with the new address is live.
+LIVE_ADDRESSES = {
+    "https://github.com/ManojG1978",
+    REPO,
+    REPO + "/issues",
+    REPO + "/blob/v1.1.0/examples/decisions.md",
+    REPO + "/blob/v1.1.0/METHODOLOGY.md",
+    REPO + "/blob/v1.1.0/PRIVACY.md",
+    REPO + "/blob/codex/claude-directory-1.1.0/directory/pm-unknown-unknowns/README.md",
+    "https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/",
+}
+
+
 class Editions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -52,6 +67,16 @@ class Editions(unittest.TestCase):
                     yield key
                     yield from self.keys(child)
 
+    def test_directory_addresses(self):
+        text = b"\n".join(
+            v for k, v in self.files["directory"].items() if k.endswith((".md", ".json"))
+        ).decode()
+        found = set(re.findall(r"\w+://[^\s)>\"`]+", text))
+        self.assertEqual(found - LIVE_ADDRESSES, set())
+        self.assertNotRegex(
+            re.sub(r"\w+://\S+", "", text), r"\bwww\.|\w\.(?:com|org|net|io|ai|dev)\b"
+        )
+
     def test_directory_text(self):
         """The directory review refuses changed text in a plugin that has code blocks."""
         files = self.files["directory"]
@@ -67,7 +92,7 @@ class Editions(unittest.TestCase):
         for path in files:
             if "/references/" in path:
                 skill = files[path.split("/references/")[0] + "/SKILL.md"].decode()
-                self.assertIn(f"](references/{Path(path).name})", skill)
+                self.assertRegex(skill, r"\]\(references/|this skill's references folder")
                 original = json.loads(editions.FENCE.search(self.original[path].decode())[1])
                 keys = re.findall(r"^\| [^|]+ \| `(\w+)` \|", files[path].decode(), re.MULTILINE)
                 expected = list(self.keys(original))
