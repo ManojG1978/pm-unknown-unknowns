@@ -7,7 +7,8 @@
 - **Blind Spot Census** compares concerns that people listed separately. It shows areas nobody examined and gives a rough count of concerns still unnamed. All AI passes count as one source. It gives no number when the lists cannot support one.
 - **Surprise Review** scores forecasts recorded before a launch and traces each surprise to its earliest signal. Its script rejects forecasts that were edited or backdated between snapshots.
 - [Follow a fictional pilot](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/examples/blind-spots/README.md) from eight lists of concerns to four surprises.
-- [Check the plugin yourself](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/evals/README.md) with tests, an accuracy simulation and fourteen behavior cases that compare answers with and without the plugin. No behavior results are recorded yet.
+- [Check the plugin yourself](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/evals/README.md) with tests, an accuracy simulation and fourteen behavior cases that compare answers with and without the plugin. The first recorded run scored 88% with the plugin and 77% without. Two of the fourteen cases got worse. Every case is listed.
+- **Product Decision** holds to a limit agreed before the results and bounds missing outcomes. It and **Product X-Ray** describe more clearly when to start.
 - Pull requests now run the tests, both hosts' installs and strict marketplace validation.
 
 **Upgrading from 1.2.0** — Existing registers and journals work unchanged. Both new skills work in chat. Their optional scripts need `python3` 3.10 or newer.

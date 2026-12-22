@@ -49,7 +49,7 @@ After the launch, `$surprise-review` compares what happened with forecasts recor
 
 ## Check that it works
 
-You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and fourteen behavior cases that compare answers with and without the plugin. The page says which results are recorded and which are still missing. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
+You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and fourteen behavior cases that compare answers with and without the plugin. In the first recorded run answers scored 88% with the plugin and 77% without. Five cases improved, seven tied and two got worse. The page lists every one. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
 
 ## Bring your own decision
 
