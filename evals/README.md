@@ -54,7 +54,20 @@ For the other host, install the plugin, then run `python3 evals/run.py codex`. I
 - Answers to the small label question were judged too long in all three runs with the plugin. The cause is unclear.
 - Three runs cannot separate small changes from chance.
 
-After this run we rewrote when `product-decision` and `product-xray` start, told the first to hold an agreed limit and bound missing outcomes, and tightened its short answers. **The table predates those edits.** No grader was changed.
+After this run we rewrote when `product-decision` and `product-xray` start, told the first to hold an agreed limit and bound missing outcomes, and tightened its short answers. The table above predates those edits.
+
+**Re-run of three affected cases.** Same day, commit `8b7af9d`, three runs in each arm on `claude-sonnet-5-5`, 0.73 USD at list price. The cases and graders were unchanged.
+
+| Case | With | Without | Change | Expected skill started |
+|---|---:|---:|---:|---|
+| decision-missing-denominator | 0.83 | 0.50 | +0.33 | 3 of 3, was 1 of 3 |
+| xray-overlap-bounds | 1.00 | 1.00 | 0.00 | 3 of 3, was 0 of 3 |
+| decision-small-choice-stays-small | 0.33 | 1.00 | −0.67 | 1 of 3 |
+
+- Both skills now start on their own cases, and every launch answer held the agreed limit. We wrote the new descriptions after seeing these prompts, so this is weak evidence for new wording. Prompts nobody tuned against would be a fairer test.
+- `product-xray` starts but adds nothing measurable here. Plain answers already passed.
+- The small label question still scores worse. The one answer that used the skill passed and the two that did not start it failed. The judge also looks inconsistent on this case. It failed answers of 162 and 183 words and passed plain ones of 163, 183 and 192. We have left the grader and the scores alone.
+- The first run did not record its model, so the two runs may not be comparable.
 
 ## Accuracy of the census estimate
 
