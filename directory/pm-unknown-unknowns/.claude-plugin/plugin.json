@@ -1,6 +1,6 @@
 {
   "name": "pm-unknown-unknowns",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what reviews missed, set early warnings and learn from each surprise.",
   "author": {
     "name": "Manoj Ganapathi",
@@ -19,5 +19,5 @@
     "early-warning"
   ],
   "displayName": "PM Unknown Unknowns",
-  "documentationUrl": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/distributions/directory.md"
+  "documentationUrl": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/codex/claude-directory-1.1.0/directory/pm-unknown-unknowns/README.md"
 }

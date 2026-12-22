@@ -34,6 +34,6 @@ If surprise reviews are supplied, count the origins of past surprises. If unread
 
 ## Keep a record
 
-7. Show the tripwires, readings and arithmetic in chat. If an earlier snapshot is supplied, check that no level, break point or earlier reading changed. On request include the complete JSON in [the plan format](references/plan.md) for private reuse. Do not fetch software or claim automated validation or file creation.
+7. Show the tripwires, readings and arithmetic in chat. If an earlier snapshot is supplied, check that no level, break point or earlier reading changed. On request include the complete JSON in the plan format from this skill's references folder for private reuse. Do not fetch software or claim automated validation or file creation.
 
 8. **Finish with one line.** Name the next reading, its date and the role that owes it. If something fired, name the decision to reopen and who decides. A fired tripwire calls for a decision and does not make one.
