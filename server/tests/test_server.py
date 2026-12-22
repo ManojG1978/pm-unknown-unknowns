@@ -296,7 +296,7 @@ class Local(unittest.IsolatedAsyncioTestCase):
                     ClientSession(reader, writer) as session,
                 ):
                     await session.initialize()
-                    self.assertEqual(len((await session.list_tools()).tools), 17)
+                    self.assertEqual(len((await session.list_tools()).tools), 19)
                     if attempt == 1:
                         receipt = await session.call_tool("record_decision", DECISION)
                         rid = receipt.structuredContent["id"]

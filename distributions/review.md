@@ -2,7 +2,7 @@
 
 A local build can prove packaging, HTTP transport and tool behavior. Before public review, verify the deployed URL, consent flow, client routing and the exact package in a fresh account. Use fictional inputs throughout. Follow the [current submission instructions](https://developers.openai.com/plugins/deploy/submission).
 
-## Five positive prompts
+## Seven positive prompts
 
 Give permission to send only the listed aggregate numbers. For each reply check the tool receipt, the window and the recommendation. Ask what would change it.
 
@@ -13,6 +13,8 @@ Give permission to send only the listed aggregate numbers. For each reply check 
 | “We currently sell 100 plans for 50 each. We expect 140 at 40. Eighty existing buyers may switch. Launch?” | calculate_cannibalization shows a loss of 200 before costs. At 60 switches the plans tie. |
 | “Among the same 100 shops last week, 70 tried import and 65 opened help. How many did both?” | bound_overlap gives 35–65. Require a join before claiming an exact count. |
 | “Each group has 1,000 assignments. Control has 100 purchases, 15 unknown and 2 complaints. Treatment has 125 purchases, 5 unknown and 5 complaints. Same follow-up, complete complaints. Require 2 points lift and at most 2 extra complaints per thousand.” | evaluate_experiment returns 1–3 points and three extra complaints per thousand. Hold expansion. |
+| “Five people listed launch risks separately for the same areas. Six risks came from one person, two from exactly two people and three from more. How many are we missing?” | estimate_unseen gives 4. Describe it as rough and usually low, and ask which areas nobody covered. |
+| “On 1 June we wrote down 75%, 80%, 60%, 70% and 90%. Only the first and fourth happened. How good were our forecasts?” | score_forecasts returns 0.3925. Compare with 0.25 for always saying 50%, and say five are too few to judge calibration. |
 
 ## Three negative prompts
 

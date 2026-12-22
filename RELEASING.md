@@ -103,7 +103,7 @@ python3 scripts/release.py publish 1.2.0 \
 
 Publishing requires a clean main branch, the expected origin, matching remote main and a higher version than all remote numeric release tags. The script compares checkout bytes to the reviewed Git objects, scans commit messages, rebuilds and rechecks main immediately before creating the tag. It never force-updates a tag. Verify the [repository release](https://github.com/ManojG1978/pm-unknown-unknowns/releases) and the final verification message. Run `git fetch origin --tags` to bring the newly created tag into your checkout.
 
-To label selected editions, append `--edition-tags skills agensi-free codex-skills server` to the publish command. After verifying the release, the script atomically pushes only the selected edition tags, such as `skills/v1.2.0` and `server/v0.1.0`. Omit unchanged server tags. Existing tags stop publication. To change the server version, update `server/pyproject.toml`, `server/decision_mcp/__init__.py` and regenerate `server/uv.lock` with `uv lock --project server`. Validate the version and package digest against the prior release.
+To label selected editions, append `--edition-tags skills agensi-free codex-skills server` to the publish command. After verifying the release, the script atomically pushes only the selected edition tags, such as `skills/v1.2.0` and `server/v0.2.0`. Omit unchanged server tags. Existing tags stop publication. To change the server version, update `server/pyproject.toml`, `server/decision_mcp/__init__.py` and regenerate `server/uv.lock` with `uv lock --project server`. Validate the version and package digest against the prior release.
 
 ## 5. Choose distribution channels
 

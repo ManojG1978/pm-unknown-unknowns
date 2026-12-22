@@ -1,0 +1,20 @@
+{
+  "unseen": [
+    {"sources": 5, "people": 4, "once": 6, "twice": 2, "more": 3, "unseen": 4, "if_merged": 1.2},
+    {"sources": 4, "people": 4, "once": 6, "twice": 2, "more": 3, "unseen": 3.75, "if_merged": 1.125},
+    {"sources": 3, "people": 2, "once": 2, "twice": 0, "more": 0, "unseen": 0.66666667, "if_merged": 0},
+    {"sources": 4, "people": 3, "once": 1, "twice": 3, "more": 2, "unseen": 0, "if_merged": null},
+    {"sources": 4, "people": 4, "once": 0, "twice": 0, "more": 5, "unseen": 0, "if_merged": null},
+    {"sources": 2, "people": 2, "once": 4, "twice": 1, "more": 0, "unseen": null, "if_merged": null},
+    {"sources": 5, "people": 1, "once": 4, "twice": 1, "more": 0, "unseen": null, "if_merged": null}
+  ],
+  "forecasts": [
+    {"chances": [75, 80, 60, 70, 90], "happened": [true, false, false, true, false], "brier": 0.3925, "expected": 3.75, "misses": 3},
+    {"chances": [50, 50], "happened": [true, false], "brier": 0.25, "expected": 1, "misses": 0},
+    {"chances": [99], "happened": [true], "brier": 0.0001, "expected": 0.99, "misses": 0},
+    {"chances": [99], "happened": [false], "brier": 0.9801, "expected": 0.99, "misses": 1},
+    {"chances": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
+     "happened": [true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+     "brier": 0.16, "expected": 4, "misses": 4}
+  ]
+}

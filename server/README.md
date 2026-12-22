@@ -1,6 +1,6 @@
 # PM Decision Tools
 
-Run six stateless product calculations on your own computer. No account, hosting subscription or model key required. Use Python 3.13 with `uv`. From this folder run
+Run eight stateless product calculations on your own computer. No account, hosting subscription or model key required. Use Python 3.13 with `uv`. From this folder run
 
 ```sh
 uv sync --locked --no-dev
@@ -19,8 +19,10 @@ Check `curl http://127.0.0.1:8000/health`. Connect a Streamable HTTP client at `
 | calculate_cannibalization | current_new 100, proposed_new 140, current_price 50, proposed_price 40, existing_switching 80 | New buyers add 600. Switches cost 800. Gross revenue falls 200. |
 | bound_overlap | population 100, count_a 70, count_b 65 | Between 35 and 65 people appear in both groups. |
 | evaluate_experiment | Each arm assigned 1000. Control has 100 successes, 15 missing_outcomes and 2 guardrail_events. Treatment has 125, 5 and 5. minimum_lift_points 2, max_extra_events_per_1000 2 | Lift could be 1–3 points. The rule is inconclusive and the guardrail fails. |
+| estimate_unseen | separate_sources 5, people 4, named_once 6, named_twice 2, named_more 3, same_ground true | About 4 concerns still unnamed. Pool all AI passes into one source first. With two sources it gives a reason and no number. |
+| score_forecasts | Chances 75, 80, 60, 70 and 90 where only the first and fourth happened, recorded_before_outcome true | Brier score 0.3925. The team expected 3.75 of five and two happened. Five are too few to judge calibration. |
 
-All amounts share one period and currency. Use absolute percentage points. Compare the same eligible population definition, outcome and follow-up window. Success counts exclude missing outcomes. Guardrail events can recur and must cover every assigned unit. Bounds make no statistical significance claim.
+All amounts share one period and currency. Use absolute percentage points. Compare the same eligible population definition, outcome and follow-up window. Success counts exclude missing outcomes. Guardrail events can recur and must cover every assigned unit. Bounds make no statistical significance claim. The last two tools use the same arithmetic as the local scripts, and both are tested against [one set of answers](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/server/tests/vectors.json).
 
 ## Private process without hosting
 
@@ -33,7 +35,7 @@ codex mcp add pm-decisions -- uv run --directory "$PWD" --locked --no-dev python
 
 Use a fresh session. Omit `--local-journal` for calculators alone. To disconnect, run `codex mcp remove pm-decisions`. This command leaves the journal in place.
 
-With the flag, all 17 tools are available to the client without OAuth. Only use trusted clients. Every session and program running as that OS user can potentially access these records. The client may send results to its model provider. Never publish the process through a network bridge or share a login.
+With the flag, all 19 tools are available to the client without OAuth. Only use trusted clients. Every session and program running as that OS user can potentially access these records. The client may send results to its model provider. Never publish the process through a network bridge or share a login.
 
 On first start the process creates an owner-only database at `~/.local/share/pm-decision-mcp/journal.sqlite` and a separate random key at `~/.config/pm-decision-mcp/journal.key`. Protect both. Do not sync them together. Losing the key makes records unreadable. Local retention is 365 days. Use the export and deletion tools below. To retire a local journal entirely, stop clients after any private export and remove both files and any backups you control. Never replace the key while retaining a database.
 
