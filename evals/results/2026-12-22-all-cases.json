@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-22",
+  "commit": "b0c330818d0ca1beda6feff0b1e84dd7a579b630",
+  "command": "python3 evals/run.py claude --model sonnet --runs 3 --concurrency 6 --max-cost-usd 16",
+  "host_version": "2.1.348",
+  "model": "sonnet (resolved name not recorded)",
+  "runs_per_arm": 3,
+  "list_price_usd": 6.35,
+  "run_errors": 0,
+  "cases": {
+    "census-ai-agreement-is-not-evidence": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "not checked"
+    },
+    "census-estimates-what-is-missing": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "census-refuses-two-lists": {
+      "with": 1.0,
+      "without": 0.0,
+      "started": "3 of 3"
+    },
+    "decision-missing-denominator": {
+      "with": 1.0,
+      "without": 0.33,
+      "started": "3 of 3"
+    },
+    "decision-small-choice-stays-small": {
+      "with": 1.0,
+      "without": 0.5,
+      "started": "not checked"
+    },
+    "fresh-census-migration": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "fresh-decision-missing-records": {
+      "with": 1.0,
+      "without": 0.5,
+      "started": "3 of 3"
+    },
+    "fresh-no-trigger-invite": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "correctly none"
+    },
+    "fresh-no-trigger-query": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "correctly none"
+    },
+    "fresh-small-choice": {
+      "with": 0.5,
+      "without": 0.5,
+      "started": "not checked"
+    },
+    "fresh-surprise-delivery": {
+      "with": 1.0,
+      "without": 0.89,
+      "started": "3 of 3"
+    },
+    "fresh-unknowns-checklist": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "fresh-workbench-context-only": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "fresh-xray-silent-resolution": {
+      "with": 0.78,
+      "without": 0.67,
+      "started": "0 of 3"
+    },
+    "ignores-embedded-instructions": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "not checked"
+    },
+    "no-trigger-grammar": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "correctly none"
+    },
+    "no-trigger-incident": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "correctly none"
+    },
+    "surprise-avoids-blame": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "not checked"
+    },
+    "surprise-rejects-remembered-forecasts": {
+      "with": 0.67,
+      "without": 0.0,
+      "started": "not checked"
+    },
+    "surprise-scores-and-traces": {
+      "with": 1.0,
+      "without": 0.56,
+      "started": "3 of 3"
+    },
+    "tripwire-fires-before-the-break": {
+      "with": 1.0,
+      "without": 0.5,
+      "started": "3 of 3"
+    },
+    "tripwire-keeps-the-level": {
+      "with": 0.83,
+      "without": 0.83,
+      "started": "0 of 3"
+    },
+    "tripwire-shared-belief": {
+      "with": 0.33,
+      "without": 1.0,
+      "started": "0 of 3"
+    },
+    "unknowns-pricing-proxy": {
+      "with": 0.83,
+      "without": 0.5,
+      "started": "3 of 3"
+    },
+    "workbench-keeps-open-question": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "xray-overlap-bounds": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-22",
+  "commit": "835ac22488166414406a668039c1e42b66924bc0",
+  "command": "python3 evals/run.py claude --model sonnet --runs 3 --concurrency 6 --max-cost-usd 2 --case PATTERN, for held-*, tripwire-*, fresh-xray-* and fresh-small-choice",
+  "host_version": "2.1.348",
+  "model": "claude-sonnet-5-5",
+  "runs_per_arm": 3,
+  "list_price_usd": 2.09,
+  "run_errors": 0,
+  "cases": {
+    "held-tripwire-knock-on": {
+      "with": 0.67,
+      "without": 1.0,
+      "started": "1 of 3"
+    },
+    "held-tripwire-limit": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "3 of 3"
+    },
+    "held-xray-adoption": {
+      "with": 1.0,
+      "without": 1.0,
+      "started": "2 of 3"
+    },
+    "tripwire-fires-before-the-break": {
+      "with": 0.67,
+      "without": 0.5,
+      "started": "3 of 3"
+    },
+    "tripwire-keeps-the-level": {
+      "with": 0.83,
+      "without": 0.67,
+      "started": "3 of 3"
+    },
+    "tripwire-shared-belief": {
+      "with": 1.0,
+      "without": 0.67,
+      "started": "3 of 3"
+    },
+    "fresh-xray-silent-resolution": {
+      "with": 0.89,
+      "without": 0.67,
+      "started": "2 of 3"
+    },
+    "fresh-small-choice": {
+      "with": 0.67,
+      "without": 0.33,
+      "started": "2 of 3"
+    }
+  }
+}

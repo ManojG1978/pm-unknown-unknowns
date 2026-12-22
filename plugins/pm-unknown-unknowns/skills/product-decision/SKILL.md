@@ -1,6 +1,6 @@
 ---
 name: product-decision
-description: "Use whenever a PM asks “should we launch, ship, fund, prioritize, roll back or stop this?”, including when the experiment numbers are already in the message. Reads results against the rule agreed beforehand, bounds missing outcomes, compares alternatives under constraints and keeps quick reversible calls short. For a blind spot challenge use pm-unknown-unknowns, for a journey audit use product-xray. Skip routine drafting, implementation, incident response and personal decisions."
+description: "Use whenever a PM asks “should we launch, ship, change, fund, prioritize, roll back or stop this?”, from a one-line wording tweak to a launch with the experiment numbers already in the message. Reads results against the rule agreed beforehand, bounds missing outcomes, compares alternatives under constraints and keeps quick reversible calls short. For a blind spot challenge use pm-unknown-unknowns, for a journey audit use product-xray. Skip routine drafting, implementation, incident response and personal decisions."
 ---
 
 # Make the next product call
@@ -11,7 +11,7 @@ Start with the recommendation a human could take into the meeting. Name what los
 
 Infer the choice, beneficiary, intended outcome, time horizon, current plan and binding constraints. Use the team's own success criteria. If different objectives genuinely select different winners, show the conditional choices and ask which takes priority. Ask for a missing decision when necessary. Otherwise state only assumptions that matter. Preserve dissent and distinguish proposed thresholds, roles and dates from commitments.
 
-For a cheap reversible choice with limited reach, answer in two to four plain sentences with no headings or lists. Choose, explain the trade-off, give one direct check and say when to undo it. Stop there. Avoid inventing a research project or asking for a complete brief.
+For a cheap reversible choice with limited reach, answer in two to four plain sentences, under 80 words, with no headings or lists. Choose, explain the trade-off, give one direct check and say when to undo it. Stop there. Avoid inventing a research project or asking for a complete brief.
 
 For a consequential choice, use only the comparisons that affect the call.
 
