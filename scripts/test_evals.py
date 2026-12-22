@@ -119,6 +119,20 @@ class Suite(unittest.TestCase):
 
 
 class Evidence(unittest.TestCase):
+    def test_published_scores_match_the_data_files(self):
+        page = (ROOT / "evals/README.md").read_text(encoding="utf-8")
+        files = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "evals/results").glob("*.json")]
+        for data in files:
+            if "list_price_usd" not in data:
+                continue
+            for name, case in data["cases"].items():
+                self.assertTrue((run.CASES / name).is_dir(), name)
+                change = f"{case['with'] - case['without']:+.2f}".replace("-", "−").replace("+0.00", "0.00")
+                self.assertIn(f"| {name} | {case['with']:.2f} | {case['without']:.2f} | {change} | {case['started']} |", page)
+            if len(data["cases"]) > 20:
+                arms = [sum(c[a] for c in data["cases"].values()) / len(data["cases"]) for a in ("with", "without")]
+                self.assertIn("**With the plugin {:.0%}, without it {:.0%}.**".format(*arms), page)
+
     def test_published_simulation_matches_the_code(self):
         self.assertIn(simulate_census.table(), (ROOT / "evals/README.md").read_text(encoding="utf-8"))
 

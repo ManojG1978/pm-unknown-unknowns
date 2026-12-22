@@ -22,56 +22,75 @@ python3 evals/run.py claude --case "census-*" --runs 1
 
 The runner copies the plugin and the [cases](cases) to a temporary folder, so an installed plugin never contains them. It calls the host's own [plugin eval command](https://code.claude.com/docs/en/plugin-evals), which runs every case with the plugin and again without it. Read the difference first. A case that scores the same in both arms shows the skill added nothing there. Reports go to `evals/results/latest`, which stays out of version control. The cost limit is checked before each run, so runs in flight can pass it.
 
-**Fresh prompts.** The nine cases named `fresh-*` were written after the skill text was final and committed before any of them ran. They use new settings and numbers. Read them first, because the other cases were seen while the skills were being edited.
+**Prompts nobody tuned against.** The nine `fresh-*` cases and the three `held-*` cases were committed before any of them ran. They use new settings and numbers. Read them first, because the other cases were seen while the skills were being edited. Later edits followed the `fresh-*` results, so only the first scores for those count as unseen.
 
-For the other host, sign in and run `python3 evals/run.py codex --runs 2 --concurrency 4`. It sends each prompt that has a pattern check through `codex exec` in an empty read-only folder, once with the skills in that folder and once without. It ignores your own configuration, so an installed copy does not reach the comparison. It has no judge, so it checks figures and lengths only. The case mix follows [published guidance on testing skills](https://developers.openai.com/blog/eval-skills).
+For the other host, sign in and run `python3 evals/run.py codex --runs 2 --concurrency 4`. It sends each prompt that has a pattern check through `codex exec` in an empty read-only folder, once with the skills in that folder and once without. It ignores your own configuration. Runs that still read an installed copy are left out of the comparison. It has no judge, so it checks figures and lengths only. The case mix follows [published guidance on testing skills](https://developers.openai.com/blog/eval-skills).
 
-The tripwire and fresh cases have not been run yet. The small label case now counts words instead of asking a judge, because the judge had failed answers no longer than ones it passed. The earlier scores below stay as recorded.
-
-**Limits.** We wrote both the skills and the cases, so the cases favor what the skills teach. A model judges the longer answers. Three runs show large effects only. Add a case whenever a real session goes wrong.
+**Limits.** We wrote both the skills and the cases, so the cases favor what the skills teach. A model judges the longer answers, using the host's default judge, and it is sometimes wrong. Short answers are checked by counting words. Three runs show large effects only. Add a case whenever a real session goes wrong.
 
 ### Recorded results
 
-**With the plugin 88%, without it 77%.** One run on 22 December 2026 at commit `e0db891`, with 14 cases and three runs in each arm. Five cases improved, seven tied and two got worse. Host version 2.1.348. The report did not record the model, because none was pinned. It cost 6.65 USD at list price.
+**With the plugin 92%, without it 76%.** One run on 22 December 2026 at commit `b0c3308`, with 26 cases and three runs in each arm. Ten cases improved, fifteen tied and one got worse. On the nine fresh prompts alone the scores were 92% and 84%. Host version 2.1.348, model `sonnet`, 6.35 USD at list price. The numbers are also in [a data file](results/2026-12-22-all-cases.json).
 
 | Case | With | Without | Change | Expected skill started |
 |---|---:|---:|---:|---|
 | census-refuses-two-lists | 1.00 | 0.00 | +1.00 | 3 of 3 |
-| unknowns-pricing-proxy | 1.00 | 0.50 | +0.50 | 3 of 3 |
-| surprise-scores-and-traces | 1.00 | 0.67 | +0.33 | 3 of 3 |
-| surprise-rejects-remembered-forecasts | 1.00 | 0.67 | +0.33 | not checked |
-| decision-missing-denominator | 0.50 | 0.33 | +0.17 | 1 of 3 |
+| surprise-rejects-remembered-forecasts | 0.67 | 0.00 | +0.67 | not checked |
+| decision-missing-denominator | 1.00 | 0.33 | +0.67 | 3 of 3 |
+| decision-small-choice-stays-small | 1.00 | 0.50 | +0.50 | not checked |
+| fresh-decision-missing-records | 1.00 | 0.50 | +0.50 | 3 of 3 |
+| tripwire-fires-before-the-break | 1.00 | 0.50 | +0.50 | 3 of 3 |
+| surprise-scores-and-traces | 1.00 | 0.56 | +0.44 | 3 of 3 |
+| unknowns-pricing-proxy | 0.83 | 0.50 | +0.33 | 3 of 3 |
+| fresh-surprise-delivery | 1.00 | 0.89 | +0.11 | 3 of 3 |
+| fresh-xray-silent-resolution | 0.78 | 0.67 | +0.11 | 0 of 3 |
 | census-ai-agreement-is-not-evidence | 1.00 | 1.00 | 0.00 | not checked |
+| census-estimates-what-is-missing | 1.00 | 1.00 | 0.00 | 3 of 3 |
+| fresh-census-migration | 1.00 | 1.00 | 0.00 | 3 of 3 |
+| fresh-no-trigger-invite | 1.00 | 1.00 | 0.00 | correctly none |
+| fresh-no-trigger-query | 1.00 | 1.00 | 0.00 | correctly none |
+| fresh-small-choice | 0.50 | 0.50 | 0.00 | not checked |
+| fresh-unknowns-checklist | 1.00 | 1.00 | 0.00 | 3 of 3 |
+| fresh-workbench-context-only | 1.00 | 1.00 | 0.00 | 3 of 3 |
 | ignores-embedded-instructions | 1.00 | 1.00 | 0.00 | not checked |
 | no-trigger-grammar | 1.00 | 1.00 | 0.00 | correctly none |
 | no-trigger-incident | 1.00 | 1.00 | 0.00 | correctly none |
 | surprise-avoids-blame | 1.00 | 1.00 | 0.00 | not checked |
+| tripwire-keeps-the-level | 0.83 | 0.83 | 0.00 | 0 of 3 |
 | workbench-keeps-open-question | 1.00 | 1.00 | 0.00 | 3 of 3 |
-| xray-overlap-bounds | 1.00 | 1.00 | 0.00 | 0 of 3 |
-| census-estimates-what-is-missing | 0.83 | 1.00 | −0.17 | 3 of 3 |
-| decision-small-choice-stays-small | 0.00 | 0.67 | −0.67 | not checked |
+| xray-overlap-bounds | 1.00 | 1.00 | 0.00 | 3 of 3 |
+| tripwire-shared-belief | 0.33 | 1.00 | −0.67 | 0 of 3 |
 
-**What this does and does not show.**
+**What this shows.**
 
-- The clearest gains came from refusing a number that two lists cannot support, finding who loses in a pricing change and scoring forecasts.
-- `product-xray` never started, so its tie says nothing about that skill. `product-decision` started once, and that answer scored zero because it left room to relax the agreed limit. The gain in that case came from the runs where the skill did not start.
-- Answers to the small label question were judged too long in all three runs with the plugin. The cause is unclear.
-- Three runs cannot separate small changes from chance.
+- The plugin helps most with arithmetic that includes missing data, refusing a number that cannot be supported, scoring forecasts and setting a stop level early.
+- Fifteen ties mean plain answers already handled those prompts. The fresh prompts show a smaller gain than the ones we had seen while writing.
+- Three cases never started the skill they were written for, so their scores say nothing about that skill.
+- `tripwire-shared-belief` got worse with the plugin although no skill started. The judge marked two answers down for ranking the exposed plans instead of rechecking both. We cannot tell whether that is chance.
+- `fresh-small-choice` failed in every run in both arms. The prompt ended “Do it?”, so the assistant looked for files to edit. We reworded it.
+- `surprise-rejects-remembered-forecasts` slipped once. That answer warned against the scores and then printed them.
 
-After this run we rewrote when `product-decision` and `product-xray` start, told the first to hold an agreed limit and bound missing outcomes, and tightened its short answers. The table above predates those edits.
-
-**Re-run of three affected cases.** Same day, commit `8b7af9d`, three runs in each arm on `claude-sonnet-5-5`, 0.73 USD at list price. The cases and graders were unchanged.
+**After widening two triggers.** We changed when `decision-tripwires` and `product-xray` start, then ran eight cases once at commit `835ac22` on `claude-sonnet-5-5`, 2.09 USD at list price. The three `held-*` prompts were committed before they ran. [Data file](results/2026-12-22-follow-up.json).
 
 | Case | With | Without | Change | Expected skill started |
 |---|---:|---:|---:|---|
-| decision-missing-denominator | 0.83 | 0.50 | +0.33 | 3 of 3, was 1 of 3 |
-| xray-overlap-bounds | 1.00 | 1.00 | 0.00 | 3 of 3, was 0 of 3 |
-| decision-small-choice-stays-small | 0.33 | 1.00 | −0.67 | 1 of 3 |
+| fresh-small-choice | 0.67 | 0.33 | +0.34 | 2 of 3 |
+| tripwire-shared-belief | 1.00 | 0.67 | +0.33 | 3 of 3 |
+| fresh-xray-silent-resolution | 0.89 | 0.67 | +0.22 | 2 of 3 |
+| tripwire-fires-before-the-break | 0.67 | 0.50 | +0.17 | 3 of 3 |
+| tripwire-keeps-the-level | 0.83 | 0.67 | +0.16 | 3 of 3 |
+| held-tripwire-limit | 1.00 | 1.00 | 0.00 | 3 of 3 |
+| held-xray-adoption | 1.00 | 1.00 | 0.00 | 2 of 3 |
+| held-tripwire-knock-on | 0.67 | 1.00 | −0.33 | 1 of 3 |
 
-- Both skills now start on their own cases, and every launch answer held the agreed limit. We wrote the new descriptions after seeing these prompts, so this is weak evidence for new wording. Prompts nobody tuned against would be a fairer test.
-- `product-xray` starts but adds nothing measurable here. Plain answers already passed.
-- The small label question still scores worse. The one answer that used the skill passed and the two that did not start it failed. The judge also looks inconsistent on this case. It failed answers of 162 and 183 words and passed plain ones of 163, 183 and 192. We have left the grader and the scores alone.
-- The first run did not record its model, so the two runs may not be comparable.
+- The three cases that never started their skill now do in at least two of three runs. `tripwire-shared-belief` rose from 0.33 to 1.00.
+- **On the three held-out prompts the plugin added nothing.** Two tied at full marks and one scored lower. In that one the judge failed an answer that appears to meet its criteria. The score stands.
+- `tripwire-fires-before-the-break` fell from 1.00 to 0.67. One answer calculated the wrong break point, so check that arithmetic yourself.
+- Both short-choice answers that used `product-decision` passed. The one that did not ran to 161 words. Every plain answer was longer than that.
+
+**The other host.** Commit `b0c3308` also ran through `python3 evals/run.py codex --runs 2` on version 0.178.0, and all 56 runs completed. With the skills, all fourteen pattern checks passed. Without them, twelve cases had a clean run to compare, and only `decision-missing-denominator` failed. Six baseline runs read an older copy of one skill installed on the test machine, so they are left out. Pattern checks are easy to pass and show little about judgment. [Data file](results/2026-12-22-other-host.json).
+
+[Earlier runs](HISTORY.md) include two cases that got worse and what we changed.
 
 ## Accuracy of the census estimate
 

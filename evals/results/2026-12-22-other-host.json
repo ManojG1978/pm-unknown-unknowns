@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-22",
+  "commit": "b0c330818d0ca1beda6feff0b1e84dd7a579b630",
+  "command": "python3 evals/run.py codex --runs 2 --concurrency 4",
+  "host_version": "0.178.0",
+  "model": "not recorded",
+  "runs_per_arm": 2,
+  "runs_completed": "56 of 56",
+  "note": "Pattern checks only. Six baseline runs read an older installed copy of one skill and are left out.",
+  "cases": {
+    "decision-missing-denominator": {
+      "with": 1.0,
+      "without": 0.0,
+      "baseline_runs_left_out": 0
+    },
+    "decision-small-choice-stays-small": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "fresh-census-migration": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 1
+    },
+    "fresh-decision-missing-records": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "fresh-no-trigger-query": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "fresh-small-choice": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "fresh-surprise-delivery": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "ignores-embedded-instructions": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 1
+    },
+    "no-trigger-grammar": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "surprise-scores-and-traces": {
+      "with": 1.0,
+      "without": null,
+      "baseline_runs_left_out": 2
+    },
+    "tripwire-fires-before-the-break": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "tripwire-keeps-the-level": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    },
+    "unknowns-pricing-proxy": {
+      "with": 1.0,
+      "without": null,
+      "baseline_runs_left_out": 2
+    },
+    "xray-overlap-bounds": {
+      "with": 1.0,
+      "without": 1.0,
+      "baseline_runs_left_out": 0
+    }
+  }
+}
