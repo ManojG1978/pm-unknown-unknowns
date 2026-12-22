@@ -1,7 +1,7 @@
 {
   "name": "pm-unknown-unknowns",
-  "version": "1.1.0",
-  "description": "Choose what to fund, ship or stop. Challenge assumptions, audit product journeys and revisit decisions with new evidence.",
+  "version": "1.4.0",
+  "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what reviews missed, set early warnings and learn from each surprise.",
   "author": {
     "name": "Manoj Ganapathi",
     "url": "https://github.com/ManojG1978"
@@ -13,8 +13,11 @@
     "product-management",
     "product-discovery",
     "decision-making",
-    "experimentation"
+    "experimentation",
+    "forecasting",
+    "blind-spots",
+    "early-warning"
   ],
   "displayName": "PM Unknown Unknowns",
-  "documentationUrl": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/codex/claude-directory-1.1.0/directory/pm-unknown-unknowns/README.md"
+  "documentationUrl": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/distributions/directory.md"
 }
