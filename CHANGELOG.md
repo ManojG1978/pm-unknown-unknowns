@@ -1,13 +1,26 @@
 # Changelog
 
+## 1.4.0 — 2026-12-22
+
+**Did we look hard enough, will we notice in time, and could we have known?** Three new skills cover the time before, during and after a commitment. This release includes everything listed under 1.3.0, which was not released separately.
+
+- **Blind Spot Census** compares concerns that people listed separately. It shows areas nobody examined and gives a rough count of concerns still unnamed.
+- **Decision Tripwires** names the beliefs a plan rests on and gives each an early signal, a level, a reader and an action. Its script rejects a level that moves after the result. When a belief fails, it lists the other active plans you supply that rest on it. [Follow a price cut and three other plans](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.4.0/examples/tripwires/README.md).
+- **Surprise Review** scores forecasts recorded before a launch and traces each surprise to its earliest signal.
+- **Decision server 0.2.0** adds `estimate_unseen` and `score_forecasts`, tested against the same expected answers as the local scripts.
+- **Product Decision** holds to a limit agreed before the results, bounds missing outcomes and answers small wording questions briefly. **Product X-Ray** also starts when you ask if a headline number is safe to report.
+- **Tested in the open.** On 26 prompts, answers scored 92% with the plugin and 76% without. Ten improved, fifteen tied and one got worse. On nine prompts we had not tuned against, the scores were 92% and 84%. Three more after the last edit showed no gain. [Every score and its limits](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.4.0/evals/README.md#recorded-results).
+
+**Upgrading from 1.2.0** — Existing registers and journals work unchanged. All skills work in chat. The optional scripts need `python3` 3.10 or newer.
+
 ## 1.3.0 — 2026-12-22
 
-**Did we look hard enough, and could we have known?** Two new skills close the loop around finding blind spots.
+Included in 1.4.0 and not released separately. **Did we look hard enough, and could we have known?** Two new skills close the loop around finding blind spots.
 
 - **Blind Spot Census** compares concerns that people listed separately. It shows areas nobody examined and gives a rough count of concerns still unnamed. All AI passes count as one source. It gives no number when the lists cannot support one.
 - **Surprise Review** scores forecasts recorded before a launch and traces each surprise to its earliest signal. Its script rejects forecasts that were edited or backdated between snapshots.
-- [Follow a fictional pilot](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/examples/blind-spots/README.md) from eight lists of concerns to four surprises.
-- [Check the plugin yourself](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/evals/README.md) with tests, an accuracy simulation and fourteen behavior cases that compare answers with and without the plugin. The first recorded run scored 88% with the plugin and 77% without. Two of the fourteen cases got worse, and one still does after a fix and a re-run. Every case is listed.
+- [Follow a fictional pilot](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.4.0/examples/blind-spots/README.md) from eight lists of concerns to four surprises.
+- [Check the plugin yourself](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.4.0/evals/README.md) with tests, an accuracy simulation and fourteen behavior cases that compare answers with and without the plugin. The first recorded run scored 88% with the plugin and 77% without. Two of the fourteen cases got worse, and one still does after a fix and a re-run. Every case is listed.
 - **Product Decision** holds to a limit agreed before the results and bounds missing outcomes. It and **Product X-Ray** describe more clearly when to start.
 - Pull requests now run the tests, both hosts' installs and strict marketplace validation.
 
