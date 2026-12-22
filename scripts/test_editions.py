@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,6 +44,34 @@ class Editions(unittest.TestCase):
                 self.assertEqual(data, pack[path])
                 self.assertEqual(data, self.files["directory"][path])
                 self.assertEqual(data, self.files["codex-skills"][path])
+
+    def keys(self, value):
+        for item in value if isinstance(value, list) else [value]:
+            if isinstance(item, dict):
+                for key, child in item.items():
+                    yield key
+                    yield from self.keys(child)
+
+    def test_directory_text(self):
+        """The directory review refuses changed text in a plugin that has code blocks."""
+        files = self.files["directory"]
+        for path, data in files.items():
+            if not path.endswith(".md"):
+                continue
+            text = data.decode()
+            self.assertNotRegex(text, r"```|~~~|\$\w|\$\{|\bnpm\b|&#?\w+;", path)
+            for target in re.findall(r"\]\(([^)]*)\)", text):
+                self.assertNotRegex(target, r"\s", path)
+                if "://" not in target:
+                    self.assertIn(str(Path(path).parent / target), files)
+        for path in files:
+            if "/references/" in path:
+                skill = files[path.split("/references/")[0] + "/SKILL.md"].decode()
+                self.assertIn(f"](references/{Path(path).name})", skill)
+                original = json.loads(editions.FENCE.search(self.original[path].decode())[1])
+                keys = re.findall(r"^\| [^|]+ \| `(\w+)` \|", files[path].decode(), re.MULTILINE)
+                expected = list(self.keys(original))
+                self.assertEqual(sorted(keys), sorted(expected))
 
     def test_isolation(self):
         for name, data in self.files.items():

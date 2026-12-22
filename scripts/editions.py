@@ -27,10 +27,8 @@ SERVER_FILES = (
     "decision_mcp/memory.py",
 )
 WORKBENCH = "skills/discovery-workbench/"
-CHAT_ONLY = (
-    "On request include the complete JSON for private reuse. "
-    "Do not fetch software or claim automated validation or file creation.\n\n"
-)
+NO_FILES = "Do not fetch software or claim automated validation or file creation.\n\n"
+FENCE = re.compile(r"```json\n(.*?)\n```", re.DOTALL)
 # Text editions replace each local script step with the same work shown in chat.
 CHAT_STEPS = {
     "discovery-workbench": (
@@ -43,25 +41,55 @@ CHAT_STEPS = {
     "blind-spot-census": (
         "6. For requested file output",
         "7. **Recommend.**",
-        "6. Show the areas, the matching table and each step of the arithmetic in chat. " + CHAT_ONLY,
+        "6. Show the areas, the matching table and each step of the arithmetic in chat. "
+        "On request include the complete JSON in [the census format](references/census.md) for private reuse. "
+        + NO_FILES,
     ),
     "decision-tripwires": (
         "7. For requested file output",
         "8. **Finish with one line.**",
         "7. Show the tripwires, readings and arithmetic in chat. If an earlier snapshot is supplied, check that no level, "
-        "break point or earlier reading changed. " + CHAT_ONLY,
+        "break point or earlier reading changed. "
+        "On request include the complete JSON in [the plan format](references/plan.md) for private reuse. "
+        + NO_FILES,
     ),
     "surprise-review": (
         "6. For requested file output",
         "7. **Change one thing.**",
         "6. Show the forecasts, surprises and each step of the arithmetic in chat. If an earlier snapshot is supplied, "
-        "check that no recorded forecast changed and none was added with an earlier date. " + CHAT_ONLY,
+        "check that no recorded forecast changed and none was added with an earlier date. "
+        "On request include the complete JSON in [the review format](references/review.md) for private reuse. "
+        + NO_FILES,
     ),
 }
 
 
 def encoded(data):
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def field_table(text):
+    """Show each JSON example as a table, because the directory review refuses edited text beside code blocks."""
+
+    def rows(group, value):
+        nested = []
+        for key, item in value.items():
+            if isinstance(item, list) and item and isinstance(item[0], dict):
+                nested.append(
+                    (f"each of `{key}`" + (f" in {group}" if group != "top level" else ""), item[0])
+                )
+                item = f"list of entries, see each of `{key}` below"
+            else:
+                item = f"`{json.dumps(item, ensure_ascii=False)}`"
+            yield f"| {group} | `{key}` | {item} |"
+        for name, entry in nested:
+            yield from rows(name, entry)
+
+    def table(match):
+        lines = rows("top level", json.loads(match[1]))
+        return "\n".join(["| Where | Key | Example value |", "|---|---|---|", *lines])
+
+    return FENCE.sub(table, text)
 
 
 def chat_files(files):
@@ -85,7 +113,7 @@ def chat_files(files):
         b" Earlier renderers reject the extra field. The current renderer accepts older snapshots unchanged.",
         b"",
     )
-    return result
+    return {path: field_table(data.decode()).encode() for path, data in result.items()}
 
 
 def connection(config):

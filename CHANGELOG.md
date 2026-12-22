@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 — 2026-12-22
+
+**A fix for the text editions.** The community editions for both hosts behave exactly as in 1.4.0.
+
+- The text editions of Blind Spot Census, Decision Tripwires and Surprise Review now point to their JSON formats. In 1.4.0 the format files were included but no skill mentioned them.
+- Each JSON example in the text editions is now a table of keys and example values. The Claude directory did not accept 1.4.0 because its automated review refuses changed text in a plugin that has code blocks. A new test keeps them out.
+
 ## 1.4.0 — 2026-12-22
 
 **Did we look hard enough, will we notice in time, and could we have known?** Three new skills cover the time before, during and after a commitment. This release includes everything listed under 1.3.0, which was not released separately.
