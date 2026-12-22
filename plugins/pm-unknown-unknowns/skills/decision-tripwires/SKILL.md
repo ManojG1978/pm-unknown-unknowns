@@ -1,6 +1,6 @@
 ---
 name: decision-tripwires
-description: "Use when a PM has made or is about to make a commitment and asks how they will know early that it is going wrong, what would make them stop, what to monitor, which kill criteria to set, or which other plans to reopen now that a shared assumption has failed. Names the beliefs a plan rests on, then gives each an early signal, a level, a reader and an action. Skip system alerting, incident response and choosing between options."
+description: "Use when a PM has made or is about to make a commitment and asks how they will know early that it is going wrong, what would make them stop, what to monitor, or which kill criteria to set. Use it too when they want to relax or raise a limit agreed earlier, or when a plan failed or was rolled back and they ask what that changes for other work. Names the beliefs a plan rests on, then gives each an early signal, a level, a reader and an action. Skip system alerting, incident response and choosing between options."
 ---
 
 # Decide now what should interrupt the plan

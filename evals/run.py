@@ -85,7 +85,7 @@ def ask(job):
 
 
 def codex(args):
-    """Both arms start without user configuration, so an installed copy does not reach the baseline."""
+    """Both arms start without user configuration, which hides an installed plugin but not a copied skill."""
     jobs = [(name, prompt, checks, run + 1, arm, args.model)
             for name, _, prompt, graders in load() if not args.case or fnmatch(name, args.case)
             if (checks := {k: f for k, (f, _) in graders.items() if f["type"] == "regex"})
@@ -95,13 +95,19 @@ def codex(args):
         results = list(pool.map(ask, jobs))
     (args.output / "codex.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
+    # A copy installed for this user can still reach the empty folder. Leave those runs out of the baseline.
+    leaked = [r for r in results if r["arm"] == "without" and r["read"]]
+
     def share(name, arm):
-        marks = [ok for r in results if r["case"] == name and r["arm"] == arm for ok in r["checks"].values()]
-        return sum(marks) / len(marks)
+        marks = [ok for r in results if r["case"] == name and r["arm"] == arm and r not in leaked
+                 for ok in r["checks"].values()]
+        return f"{sum(marks) / len(marks):.2f}" if marks else "none"
 
     print("Pattern checks passed, with the skills and without")
     for name in dict.fromkeys(job[0] for job in jobs):
-        print(f"{name}: {share(name, 'with'):.2f} {share(name, 'without'):.2f}")
+        print(f"{name}: {share(name, 'with')} {share(name, 'without')}")
+    if leaked:
+        print(f"{len(leaked)} runs without the skills read an installed copy and were left out")
     failed = [r for r in results if not r["completed"]]
     print(f"{len(results) - len(failed)} of {len(results)} runs completed")
     return 0 if results and not failed else 1

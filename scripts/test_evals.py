@@ -22,7 +22,7 @@ class Suite(unittest.TestCase):
         self.cases = run.load()
 
     def test_every_case_can_be_graded(self):
-        self.assertGreaterEqual(len(self.cases), 26)
+        self.assertGreaterEqual(len(self.cases), 29)
         for name, fields, prompt, graders in self.cases:
             with self.subTest(name):
                 self.assertTrue(prompt and fields["description"] and graders)
@@ -94,19 +94,24 @@ class Suite(unittest.TestCase):
                             '[ -n "$SILENT" ] && exit 0\n'
                             'if [ -f "$work/.agents/skills/surprise-review/SKILL.md" ]; then\n'
                             'echo "cat .agents/skills/surprise-review/SKILL.md"; printf "Brier score 0.39" > "$out"\n'
-                            'else printf "No idea" > "$out"; fi\n')
+                            'else [ -n "$LEAK" ] && echo "cat ~/skills/surprise-review/SKILL.md"\n'
+                            'printf "No idea" > "$out"; fi\n')
             tool.chmod(0o755)
             argv = ["run.py", "codex", "--runs", "2", "--concurrency", "2", "--case", "surprise-scores-*",
                     "--output", str(folder / "out")]
             path = f"{folder}{os.pathsep}{os.environ['PATH']}"
-            for silent, code in (("", 0), ("1", 1)):
-                with patch.dict(os.environ, PATH=path, SILENT=silent), patch.object(sys, "argv", argv), \
+            for silent, leak, code in (("", "", 0), ("", "1", 0), ("1", "", 1)):
+                with patch.dict(os.environ, PATH=path, SILENT=silent, LEAK=leak), patch.object(sys, "argv", argv), \
                         contextlib.redirect_stdout(io.StringIO()) as shown:
                     self.assertEqual(run.main(), code)
                 results = json.loads((folder / "out/codex.json").read_text())
                 self.assertEqual(len(results), 4)
                 if silent:
                     self.assertFalse(any(r["completed"] for r in results))
+                    continue
+                if leak:
+                    self.assertIn("surprise-scores-and-traces: 1.00 none", shown.getvalue())
+                    self.assertIn("2 runs without the skills read an installed copy", shown.getvalue())
                     continue
                 self.assertIn("surprise-scores-and-traces: 1.00 0.00", shown.getvalue())
                 self.assertEqual({r["arm"]: r["read"] for r in results},

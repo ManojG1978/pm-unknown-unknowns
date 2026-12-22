@@ -13,7 +13,7 @@ Three questions matter. Does the code do what it says? Is the method sound? Does
 
 ## Behavior cases
 
-Twenty-six fictional prompts cover all seven skills. They test triggering, arithmetic, restraint, refusals and instructions hidden in supplied text. Four prompts should start no skill at all. Prompts describe a situation the way a PM would and never name a skill. List them with `python3 evals/run.py list`.
+Twenty-nine fictional prompts cover all seven skills. They test triggering, arithmetic, restraint, refusals and instructions hidden in supplied text. Four prompts should start no skill at all. Prompts describe a situation the way a PM would and never name a skill. List them with `python3 evals/run.py list`.
 
 ```sh
 python3 evals/run.py claude --model sonnet --runs 3 --max-cost-usd 10

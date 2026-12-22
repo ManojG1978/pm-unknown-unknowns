@@ -1,6 +1,6 @@
 ---
 name: product-xray
-description: "Use to audit a feature, pilot, metrics report or whole product when a success metric may hide failures, a status such as resolved or complete may mean less than it says, or counts from different sources need reconciling. Works across supplied specs, screens, research, metrics or code. Trace how features interact, who gets missed, and where a promise can fail or create an opportunity. Use pm-unknown-unknowns to challenge one bet or product-decision to choose among options. Skip general code review and implementation."
+description: "Use to audit a feature, pilot, metrics report or whole product, and whenever a PM asks if a rate, score or headline number is safe to report, when a success metric may hide failures, a status such as resolved or complete may mean less than it says, or counts from different sources need reconciling. Works across supplied specs, screens, research, metrics or code. Trace how features interact, who gets missed, and where a promise can fail or create an opportunity. Use pm-unknown-unknowns to challenge one bet or product-decision to choose among options. Skip general code review and implementation."
 ---
 
 # Product X-Ray
