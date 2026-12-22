@@ -10,6 +10,7 @@ TOOLS = {
     "pm-unknown-unknowns": "Use bound_overlap to test cohort claims. Use register_assumption for a falsifiable belief linked to a saved decision and record_assumption_evidence for dated updates. Check assumption_dependencies before extrapolating.",
     "product-xray": "Use bound_overlap for distinct members of the same population. Check shared or contradicted beliefs with assumption_dependencies and inspect their evidence with get_record. Flag gaps without claiming causality.",
     "blind-spot-census": "Compare lists and show the arithmetic in chat, since no listed tool estimates unnamed concerns. Use search_decisions only to find a prior census the user saved.",
+    "decision-tripwires": "Use calculate_break_even or calculate_cannibalization to find the break point. Use register_assumption for a belief the plan relies on and record_assumption_evidence for a reading. Use assumption_dependencies to find other decisions that share a failed belief.",
     "surprise-review": "Score forecasts in chat, since no listed tool scores them. Use get_record for the original prediction, record_decision_outcome for the result and record_assumption_evidence for a belief the surprise contradicts.",
     "discovery-workbench": "Use search_decisions, list_reviews_due and get_record for history. Check find_similar_decisions for tag matches. Use record_decision_outcome for a review and record_assumption_evidence for a belief. Keep unresolved items scheduled. Use export_records page by page or delete_record for one exact record only on request. Journal entries are separate from register snapshots.",
 }
@@ -43,6 +44,12 @@ CHAT_STEPS = {
         "6. For requested file output",
         "7. **Recommend.**",
         "6. Show the areas, the matching table and each step of the arithmetic in chat. " + CHAT_ONLY,
+    ),
+    "decision-tripwires": (
+        "7. For requested file output",
+        "8. **Finish with one line.**",
+        "7. Show the tripwires, readings and arithmetic in chat. If an earlier snapshot is supplied, check that no level, "
+        "break point or earlier reading changed. " + CHAT_ONLY,
     ),
     "surprise-review": (
         "6. For requested file output",

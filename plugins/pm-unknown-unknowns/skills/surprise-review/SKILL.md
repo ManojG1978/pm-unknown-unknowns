@@ -38,6 +38,6 @@ python3 scripts/review.py "june.json" "june.html" --previous "may.json"
 
 The script reads the named files, writes only the HTML you name and sends nothing. It refuses to replace a file. If scripts are unavailable, show the table and arithmetic in chat. Never claim a check that did not run.
 
-7. **Change one thing.** Lead with the most common or costliest origin and one change to how the next decision is reviewed. Name the role, signal or rule to add and mark proposed owners. Then give the decision this outcome reopens. One surprise supports a small change. A repeated origin across several bets supports a standing rule. Say what this review cannot establish, including whether the team would have acted on the signal.
+7. **Change one thing.** Lead with the most common or costliest origin and one change to how the next decision is reviewed. Name the role, signal or rule to add and mark proposed owners. Then give the decision this outcome reopens. If other plans rest on the belief that failed, use decision-tripwires to find them. One surprise supports a small change. A repeated origin across several bets supports a standing rule. Say what this review cannot establish, including whether the team would have acted on the signal.
 
 If a list of concerns was collected before the decision, check which sources named each surprise. Use that to choose the next reviewers. Do not rank people by one outcome.

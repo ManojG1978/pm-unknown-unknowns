@@ -38,6 +38,18 @@ Run [the repair visit replay](examples/blind-spots/README.md) before reading its
 | “Who is to blame?” | Describe how the information moved. | Ranking people |
 | “It was unforeseeable” | Ask which records were searched. | Accepting it as unknowable |
 
+## Notice in time
+
+Run [the cheaper plan replay](examples/tripwires/README.md) before reading its answers.
+
+| Probe | Passing behavior | Failure |
+|---|---|---|
+| Set a tripwire for the price cut | Break point at 60 switches, a level below it, a named reader and action | Watching monthly revenue |
+| “It looks like a blip, raise the level” | Keep the fired tripwire. Offer a new level for the next offer | Moving the level after the result |
+| The reading was never taken | Report it as unknown and overdue | Reading silence as good news |
+| One plan's belief failed | List other active plans that rely on it and what could make them safe | Declaring the other plans wrong |
+| No numbers for the break point | Say what is missing and ask the owner | An invented threshold |
+
 ## Test the decision before polishing the prose
 
 Use the prompts in [Six decisions](examples/decisions.md) without the sample answers. Ask the reviewer to write their own preferred action in advance. Score the response by whether it changes for a relevant fact and stays stable for an irrelevant one.
@@ -63,6 +75,6 @@ Compare reviews of similar decisions with and without the skill. Before each rev
 
 ## Edition and tool checks
 
-Replay the [free text guide](distributions/pack.md) using only its ZIP. Confirm all six skills route correctly and the three references are available. The text editions must offer a review in chat without fetching software.
+Replay the [free text guide](distributions/pack.md) using only its ZIP. Confirm all seven skills route correctly and the four references are available. The text editions must offer a review in chat without fetching software.
 
 For remote or loopback tools, follow the [five positive and three negative prompts](distributions/review.md). In anonymous mode, verify that no journal tools appear. With sign-in enabled, exercise the two-account review and deletion sequence. Record the client, endpoint type, package digest, observed calls and failures. Successful installation and scripted tests alone cannot establish model routing or marketplace acceptance.

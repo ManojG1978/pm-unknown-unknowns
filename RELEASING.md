@@ -17,14 +17,14 @@ The filename pattern is `pm-unknown-unknowns-EDITION-VERSION.zip`. Use `editions
 
 | Edition | Contents | Intended use |
 |---|---|---|
-| openai, claude | Six skills and three local scripts | Existing community installs |
+| openai, claude | Seven skills and four local scripts | Existing community installs |
 | skills | Plain skill folders, references and license | Manual install without code |
-| agensi-free | Six Markdown skills, guide, references and license | [Free pack listing draft](distributions/agensi-listing.md) |
+| agensi-free | Seven Markdown skills, guide, references and license | [Free pack listing draft](distributions/agensi-listing.md) |
 | directory | Script-free repository plugin, icon and chat guide | Future directory review on a separate ref |
 | codex-skills | Script-free plugin with host metadata | Skills-only intake where available |
 | server | Independently versioned source, locked dependencies and container recipe | Run your own server |
 | mcp-only | Connection, metadata, icon and license | Tools without skills |
-| codex-connected | Six skills plus the same connection | Skills with optional calculations and configured history |
+| codex-connected | Seven skills plus the same connection | Skills with optional calculations and configured history |
 
 With no reviewed public configuration, the last two editions use a `-preview` suffix and connect only to loopback. They have no release tags. Public builds omit them. The server source remains downloadable for self-hosting. No package configures a secret or creates hosting.
 

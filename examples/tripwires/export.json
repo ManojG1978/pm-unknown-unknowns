@@ -1,0 +1,33 @@
+{
+  "title": "Retire the old export",
+  "as_of": "2026-09-14",
+  "decision": "Switch off the old export on 30 October",
+  "owner": "Reporting product manager",
+  "status": "active",
+  "beliefs": [
+    {
+      "id": "admins-read-notes",
+      "belief": "Administrators read release notes before a change takes effect",
+      "standing": "untested",
+      "evidence": "Assumed in the launch plan, section 4"
+    }
+  ],
+  "tripwires": [
+    {
+      "id": "T1",
+      "belief": "admins-read-notes",
+      "signal": "Percent of affected administrators who opened the notice",
+      "source": "Notice delivery report",
+      "reader": "Reporting product manager",
+      "direction": "fall",
+      "level": 60,
+      "breaks_at": 40,
+      "days_to_act": 14,
+      "next_read": "2026-09-18",
+      "action": "Contact affected workspaces directly and move the date",
+      "actor": "Reporting product manager",
+      "readings": [],
+      "response": ""
+    }
+  ]
+}

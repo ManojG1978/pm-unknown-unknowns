@@ -29,6 +29,7 @@ class Editions(unittest.TestCase):
                 "LICENSE.md",
                 "skills/discovery-workbench/references/register.md",
                 "skills/blind-spot-census/references/census.md",
+                "skills/decision-tripwires/references/plan.md",
                 "skills/surprise-review/references/review.md",
                 *(f"skills/{skill}/SKILL.md" for skill in package.SKILLS),
             },

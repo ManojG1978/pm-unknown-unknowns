@@ -1,0 +1,55 @@
+{
+  "title": "Cheaper plan",
+  "as_of": "2026-09-21",
+  "decision": "Offer the plan at 40 instead of 50 to every customer",
+  "owner": "Pricing lead",
+  "status": "active",
+  "beliefs": [
+    {
+      "id": "existing-stay",
+      "belief": "Existing customers keep their current plan",
+      "standing": "untested",
+      "evidence": "No switching data before launch"
+    },
+    {
+      "id": "new-buyers",
+      "belief": "The lower price lifts new sales from 100 to 140 a month",
+      "standing": "untested",
+      "evidence": "Sales forecast only"
+    }
+  ],
+  "tripwires": [
+    {
+      "id": "T1",
+      "belief": "existing-stay",
+      "signal": "Existing customers who switched, running total",
+      "source": "Weekly billing report, plan changes",
+      "reader": "Billing analyst",
+      "direction": "rise",
+      "level": 30,
+      "breaks_at": 60,
+      "days_to_act": 5,
+      "next_read": "2026-09-28",
+      "action": "Pause the offer for existing accounts",
+      "actor": "Pricing lead",
+      "readings": [
+        {
+          "date": "2026-09-07",
+          "value": 8,
+          "source": "Billing report, week 36"
+        },
+        {
+          "date": "2026-09-14",
+          "value": 22,
+          "source": "Billing report, week 37"
+        },
+        {
+          "date": "2026-09-21",
+          "value": 36,
+          "source": "Billing report, week 38"
+        }
+      ],
+      "response": ""
+    }
+  ]
+}

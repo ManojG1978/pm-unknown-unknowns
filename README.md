@@ -4,7 +4,7 @@
 
 Bring one decision to your assistant. Get a recommendation you can challenge, the evidence behind it and a reason to revisit it. Use a few sentences for a reversible choice. Keep a dated record when the consequences outlast the meeting.
 
-[Install](#install) · [Try six fictional decisions](examples/decisions.md) · [Count what a review missed](examples/blind-spots/README.md) · [Replay a rollout review](examples/contract-review/README.md) · [Check that it works](evals/README.md) · [How the method works](METHODOLOGY.md)
+[Install](#install) · [Try six fictional decisions](examples/decisions.md) · [Count what a review missed](examples/blind-spots/README.md) · [Notice in time](examples/tripwires/README.md) · [Replay a rollout review](examples/contract-review/README.md) · [Check that it works](evals/README.md) · [How the method works](METHODOLOGY.md)
 
 ## Try a launch decision
 
@@ -28,6 +28,7 @@ The apparent lift of 7.5 percentage points compares different populations. Among
 | Everyone agrees on the plan. What are we missing? | `$pm-unknown-unknowns` | A competing explanation and an observation that would distinguish it |
 | Our dashboard says success. Why do users still need a workaround? | `$product-xray` | A trace across the spec, metrics and research showing where the promise breaks |
 | We all listed the risks. Did we look hard enough? | `$blind-spot-census` | Areas nobody examined and a rough count of concerns still unnamed |
+| We are committed. How will we know early that it is going wrong? | `$decision-tripwires` | A signal, level, reader and action, and other plans that share the belief |
 | The launch surprised us. Could we have known? | `$surprise-review` | Each surprise traced to its earliest signal and one change to how you look |
 | What did we learn since the last review? | `$discovery-workbench` | A dated comparison of predictions, observations, human decisions and outstanding checks |
 
@@ -47,9 +48,21 @@ The figure is rough and usually low. [A simulation you can rerun](evals/README.m
 
 After the launch, `$surprise-review` compares what happened with forecasts recorded beforehand. It asks whether someone raised the problem, someone knew and was never asked, a signal went unread, or nothing earlier could be found. Each answer changes where the next review looks. [Follow one team through both steps](examples/blind-spots/README.md).
 
+## Will you notice in time?
+
+A price cut stops paying once 60 existing customers switch to the cheaper plan. Monthly revenue would show the loss after it happened.
+
+> $decision-tripwires We are cutting our plan from 50 to 40. We sell 100 a month and expect 140. Billing reports plan changes every Monday, and pausing the offer takes five days. How will we know early enough that this is going wrong?
+
+**A useful answer**
+
+Watch switches in the Monday report. Fire at 30, well before the gain disappears at 60. Name who reads the report and who can pause the offer. If the count climbs by two a day, 30 leaves about 15 days to do a five-day job. Agree on the level now, since a team looking at a bad number will want to move it.
+
+When a belief fails, ask which other plans rest on it. The skill compares the plans you name and lists the ones to reopen, including those whose own numbers still look fine. [Follow one belief through three plans](examples/tripwires/README.md).
+
 ## Check that it works
 
-You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and fourteen behavior cases that compare answers with and without the plugin. In the first recorded run answers scored 88% with the plugin and 77% without. Five cases improved, seven tied and two got worse. After edits, a re-run of three cases improved one, tied one and left one worse. The page lists every score. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
+You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and seventeen behavior cases that compare answers with and without the plugin. In the first recorded run, on fourteen of them, answers scored 88% with the plugin and 77% without. Five cases improved, seven tied and two got worse. After edits, a re-run of three cases improved one, tied one and left one worse. The page lists every score. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
 
 ## Bring your own decision
 
@@ -84,7 +97,7 @@ In the [fictional contract review case](examples/contract-review/README.md), all
 
 ## Choose an edition
 
-The six skills work without a server. Start with a brief in chat. Add the calculator connection when comparing numbers often, or a local dashboard when you need a review file.
+The seven skills work without a server. Start with a brief in chat. Add the calculator connection when comparing numbers often, or a local dashboard when you need a review file.
 
 | Goal | Choose | What leaves the conversation |
 |---|---|---|
@@ -160,7 +173,7 @@ Use the row matching your installation. Restart the session afterwards. For a ma
 
 Use fictional or redacted material. An imagined objection or analogy can suggest a test. It supplies no customer evidence. Check the arithmetic, the source and the people excluded from the analysis. A human owns the decision.
 
-Three optional scripts need `python3` version 3.10+ and its standard library. Each reads the JSON files you name and creates a new offline HTML file. Both contain the history in plain text. The scripts send nothing. The community install adds no hooks, remote services or telemetry. For connected editions, inspect the endpoint and [privacy terms](PRIVACY.md) before sending data. Your assistant and any connected tools have their own permissions and data policies.
+Four optional scripts need `python3` version 3.10+ and its standard library. Each reads the JSON files you name and can create a new offline HTML file. Both contain the history in plain text. The scripts send nothing. The community install adds no hooks, remote services or telemetry. For connected editions, inspect the endpoint and [privacy terms](PRIVACY.md) before sending data. Your assistant and any connected tools have their own permissions and data policies.
 
 The method builds on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
 
