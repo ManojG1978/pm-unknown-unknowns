@@ -1,7 +1,7 @@
 {
   "name": "pm-unknown-unknowns",
-  "version": "1.2.0",
-  "description": "Choose what to fund, ship or stop. Challenge assumptions, audit product journeys and revisit decisions with new evidence.",
+  "version": "1.3.0",
+  "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what your reviews have missed and learn from each surprise.",
   "author": {
     "name": "Manoj Ganapathi",
     "url": "https://github.com/ManojG1978"
@@ -13,18 +13,22 @@
     "product-management",
     "product-discovery",
     "decision-making",
-    "experimentation"
+    "experimentation",
+    "forecasting",
+    "blind-spots"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "PM Unknown Unknowns",
     "shortDescription": "Make better product decisions",
-    "longDescription": "Compare options under real constraints, challenge a product bet or trace gaps between a promise and its outcome. Keep a local record of predictions, evidence, human decisions and follow-ups.",
+    "longDescription": "Compare options under real constraints, challenge a product bet or trace gaps between a promise and its outcome. Compare separate reviewers' lists to estimate what nobody has named. Score forecasts and trace each surprise to its earliest signal. Keep a local record of predictions, evidence and human decisions.",
     "developerName": "Manoj Ganapathi",
     "category": "Productivity",
     "capabilities": [
       "Compare product options",
       "Audit product journeys",
+      "Estimate undiscovered concerns",
+      "Score forecasts and surprises",
       "Track discovery evidence"
     ],
     "websiteURL": "https://github.com/ManojG1978/pm-unknown-unknowns",
@@ -33,8 +37,8 @@
     "termsOfServiceURL": "https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/LICENSE",
     "defaultPrompt": [
       "Which option should we fund, what would we give up and what would change the call?",
-      "Challenge this bet and trace the gaps between our product promise, workflow and metrics.",
-      "Show what changed since the last review and which decisions or safeguards need attention."
+      "Compare these separate lists. What has nobody examined, and should we look again?",
+      "What blindsided us in this launch, was it knowable and where should we look next time?"
     ],
     "brandColor": "#116B67",
     "composerIcon": "./assets/icon.png",

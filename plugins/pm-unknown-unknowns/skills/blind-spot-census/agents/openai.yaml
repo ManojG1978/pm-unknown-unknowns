@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blind Spot Census"
+  short_description: "Estimate what your reviews have not found"
+  default_prompt: "Use $blind-spot-census to compare these separate lists, show areas nobody examined and tell me whether to look again."

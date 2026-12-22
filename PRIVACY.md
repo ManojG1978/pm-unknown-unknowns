@@ -1,12 +1,12 @@
 # Privacy
 
-Effective 18 December 2026 · Maintained by Manoj Ganapathi
+Effective 22 December 2026 · Maintained by Manoj Ganapathi
 
 ## Community and text editions
 
-The community package contains four skills and an optional local renderer. At your request the assistant can create JSON snapshots. The renderer reads the specified snapshots and writes a new HTML dashboard with local search, filters and scheduled follow-up dates. The page uses the snapshot date. No background reminders or calendar events are created. Both formats can contain the full history in plain text. No network calls are made by the renderer. Choose a private folder, review sync settings and remove files and backups yourself when no longer needed. Uninstalling leaves those files in place. The publisher operates no backend for the skill. The skill has no telemetry, account system or tracking code. The publisher receives, retains and shares no chat content or personal information through the skill. There is no publisher-side chat record to delete.
+The community package contains six skills and three optional local scripts, a dashboard renderer, a census of reviewer lists and a surprise review. At your request the assistant can create JSON snapshots. The renderer reads the specified snapshots and writes a new HTML dashboard with local search, filters and scheduled follow-up dates. The page uses the snapshot date. No background reminders or calendar events are created. The census and surprise review scripts read the JSON files you name, print a summary and write an HTML page only if you name one. All of these files can contain the full history in plain text. None of the scripts makes network calls. Use roles instead of names in reviewer lists and forecasts. Choose a private folder, review sync settings and remove files and backups yourself when no longer needed. Uninstalling leaves those files in place. The publisher operates no backend for the skill. The skill has no telemetry, account system or tracking code. The publisher receives, retains and shares no chat content or personal information through the skill. There is no publisher-side chat record to delete.
 
-The text editions include no renderer. Keep a private copy if you need a later review.
+The text editions include no scripts. Keep a private copy if you need a later review.
 
 ## Optional connection
 

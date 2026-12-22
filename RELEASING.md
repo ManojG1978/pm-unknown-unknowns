@@ -17,14 +17,14 @@ The filename pattern is `pm-unknown-unknowns-EDITION-VERSION.zip`. Use `editions
 
 | Edition | Contents | Intended use |
 |---|---|---|
-| openai, claude | Four skills and local dashboard | Existing community installs |
-| skills | Plain skill folders, register reference and license | Manual install without code |
-| agensi-free | Four Markdown skills, guide, reference and license | [Free pack listing draft](distributions/agensi-listing.md) |
+| openai, claude | Six skills and three local scripts | Existing community installs |
+| skills | Plain skill folders, references and license | Manual install without code |
+| agensi-free | Six Markdown skills, guide, references and license | [Free pack listing draft](distributions/agensi-listing.md) |
 | directory | Script-free repository plugin, icon and chat guide | Future directory review on a separate ref |
 | codex-skills | Script-free plugin with host metadata | Skills-only intake where available |
 | server | Independently versioned source, locked dependencies and container recipe | Run your own server |
 | mcp-only | Connection, metadata, icon and license | Tools without skills |
-| codex-connected | Four skills plus the same connection | Skills with optional calculations and configured history |
+| codex-connected | Six skills plus the same connection | Skills with optional calculations and configured history |
 
 With no reviewed public configuration, the last two editions use a `-preview` suffix and connect only to loopback. They have no release tags. Public builds omit them. The server source remains downloadable for self-hosting. No package configures a secret or creates hosting.
 
@@ -51,7 +51,7 @@ git pull --ff-only origin main
 git switch -c codex/release-1.2.0
 ```
 
-Make the intended changes. For a new skill add its folder under `plugins/pm-unknown-unknowns/skills/`, register it in `SKILLS` in `scripts/package.py` and explicitly list any bundled resources in `common`. Follow the existing double-quoted description and interface format. Include a matching name, a useful trigger, a nonempty body and an invocation in `agents/openai.yaml`. Update both READMEs, examples, privacy disclosures and behavior checks as appropriate.
+Make the intended changes. For a new skill add its folder under `plugins/pm-unknown-unknowns/skills/`, register it in `SKILLS` in `scripts/package.py` and explicitly list any bundled resources in `common`. Follow the existing double-quoted description and interface format. Include a matching name, a useful trigger, a nonempty body and an invocation in `agents/openai.yaml`. If the skill has a script, add its chat-only replacement to `CHAT_STEPS` in `scripts/editions.py`. Add at least one behavior case under `evals/cases`. Update both READMEs, examples, privacy disclosures and behavior checks as appropriate.
 
 ```sh
 python3 scripts/release.py prepare 1.2.0 \
@@ -80,6 +80,8 @@ cd ../../..
 Alternatively use `sha256sum -c SHA256SUMS` if needed. Ignore stale files from earlier builds. The publisher uses only the ZIPs in a fresh public build, editions.json and SHA256SUMS. RELEASE.md supplies the release body.
 
 The runner checks commit messages, tracked and nonignored untracked files, manifest alignment, catalogs, skill metadata, the package allowlist and archive contents. It runs all regression tests, strict marketplace and directory validation and isolated installs from a local copy on both hosts. It compares installed skill files against source, checks generated client installs, validates the extracted directory build and exercises the extracted server through a local HTTP client. The host CLIs may use the network. The script discards disposable profiles.
+
+[Pull request checks](.github/workflows/checks.yml) repeat the public rehearsal with pinned host versions. Raise those pins deliberately.
 
 Complete [behavior checks](EVALUATION.md) and [content review](CONTENT_REVIEW.md). Review the diff, commit messages, new files, binary assets and generated notes manually. Record reviewer, version, results and limitations in the PR. Keep private exclusions and test inputs out of the PR. Stage only intended source changes, including both manifests and CHANGELOG.md. Commit, push the release branch, review the PR and merge it into main. Review **before merging** if the directory tracks main.
 

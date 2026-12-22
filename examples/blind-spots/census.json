@@ -1,0 +1,252 @@
+{
+  "title": "Repair visits | Automatic rescheduling",
+  "as_of": "2026-05-15",
+  "decision": "Turn on automatic rescheduling in every region on 1 June",
+  "areas": [
+    "Customers",
+    "Technicians",
+    "Dispatch",
+    "Billing",
+    "Service contracts"
+  ],
+  "scope": [
+    "Customers",
+    "Technicians",
+    "Dispatch"
+  ],
+  "sources": [
+    {
+      "id": "PM",
+      "role": "Product manager",
+      "kind": "person",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "SUP",
+      "role": "Support lead",
+      "kind": "person",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "DIS",
+      "role": "Dispatcher",
+      "kind": "person",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "TEC",
+      "role": "Field technician",
+      "kind": "person",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "AI1",
+      "role": "Assistant, neutral pass",
+      "kind": "ai",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "AI2",
+      "role": "Assistant, customer view",
+      "kind": "ai",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "AI3",
+      "role": "Assistant, operations view",
+      "kind": "ai",
+      "separate": true,
+      "covered": [
+        "Customers",
+        "Technicians",
+        "Dispatch"
+      ]
+    },
+    {
+      "id": "FIN",
+      "role": "Billing analyst",
+      "kind": "person",
+      "separate": true,
+      "covered": [
+        "Billing"
+      ]
+    }
+  ],
+  "concerns": [
+    {
+      "id": "C1",
+      "area": "Customers",
+      "concern": "Messages to landlines never arrive",
+      "named_by": [
+        "SUP",
+        "AI1",
+        "AI2",
+        "AI3"
+      ],
+      "standing": "open",
+      "note": "Support list, item 2. Check the number type before sending."
+    },
+    {
+      "id": "C2",
+      "area": "Customers",
+      "concern": "A customer who cannot take the new slot has no route back to a person",
+      "named_by": [
+        "PM",
+        "SUP",
+        "DIS",
+        "AI1",
+        "AI2"
+      ],
+      "standing": "confirmed",
+      "note": "The draft message in the brief has no reply option."
+    },
+    {
+      "id": "C3",
+      "area": "Dispatch",
+      "concern": "Moving one half of a two-person job splits the crew",
+      "named_by": [
+        "DIS"
+      ],
+      "standing": "open",
+      "note": "Dispatcher list, item 1. Dispatchers link these jobs by hand."
+    },
+    {
+      "id": "C4",
+      "area": "Technicians",
+      "concern": "A technician sets off before the change reaches the phone",
+      "named_by": [
+        "TEC",
+        "DIS",
+        "AI3"
+      ],
+      "standing": "open",
+      "note": "Technician list, item 1. Phones update when signal returns."
+    },
+    {
+      "id": "C5",
+      "area": "Technicians",
+      "concern": "Parts stay reserved for the original day",
+      "named_by": [
+        "TEC"
+      ],
+      "standing": "open",
+      "note": "Technician list, item 3. Ask the depot how reservations move."
+    },
+    {
+      "id": "C6",
+      "area": "Customers",
+      "concern": "Several changes in one day send several messages",
+      "named_by": [
+        "PM",
+        "SUP",
+        "AI1"
+      ],
+      "standing": "open",
+      "note": "Product manager list, item 1."
+    },
+    {
+      "id": "C7",
+      "area": "Customers",
+      "concern": "A tenant accepts a slot but the landlord must give access",
+      "named_by": [
+        "SUP"
+      ],
+      "standing": "open",
+      "note": "Support list, item 4."
+    },
+    {
+      "id": "C8",
+      "area": "Dispatch",
+      "concern": "Dispatchers keep a paper list of promised slots",
+      "named_by": [
+        "DIS"
+      ],
+      "standing": "open",
+      "note": "Dispatcher list, item 4. The scheduler cannot see it."
+    },
+    {
+      "id": "C9",
+      "area": "Dispatch",
+      "concern": "Long jobs get moved again and again",
+      "named_by": [
+        "AI1",
+        "AI2",
+        "AI3"
+      ],
+      "standing": "open",
+      "note": "Every assistant pass named it. No person did. Test with last month's schedule."
+    },
+    {
+      "id": "C10",
+      "area": "Technicians",
+      "concern": "Informal swaps between technicians are overwritten",
+      "named_by": [
+        "TEC",
+        "PM"
+      ],
+      "standing": "open",
+      "note": "Technician list, item 2."
+    },
+    {
+      "id": "C11",
+      "area": "Dispatch",
+      "concern": "Visits near a time zone border show the wrong hour",
+      "named_by": [
+        "AI1",
+        "AI3"
+      ],
+      "standing": "open",
+      "note": "Assistant passes only. Check whether any region crosses a border."
+    },
+    {
+      "id": "C12",
+      "area": "Customers",
+      "concern": "Older phones cannot open the link in the message",
+      "named_by": [
+        "PM"
+      ],
+      "standing": "rejected",
+      "note": "The draft message contains no link."
+    },
+    {
+      "id": "C13",
+      "area": "Billing",
+      "concern": "A moved visit can charge a second call-out fee",
+      "named_by": [
+        "FIN"
+      ],
+      "standing": "open",
+      "note": "Billing list, item 1. The fee is raised for each visit record."
+    }
+  ]
+}

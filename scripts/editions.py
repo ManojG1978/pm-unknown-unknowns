@@ -9,6 +9,8 @@ TOOLS = {
     "product-decision": "Use compare_scenarios and analyze_sensitivity with absolute percentage points. Use calculate_break_even for contribution margin, calculate_cannibalization for switching and evaluate_experiment for missing outcomes. Explain bounds and uncertainty. Use record_decision only for a confirmed choice.",
     "pm-unknown-unknowns": "Use bound_overlap to test cohort claims. Use register_assumption for a falsifiable belief linked to a saved decision and record_assumption_evidence for dated updates. Check assumption_dependencies before extrapolating.",
     "product-xray": "Use bound_overlap for distinct members of the same population. Check shared or contradicted beliefs with assumption_dependencies and inspect their evidence with get_record. Flag gaps without claiming causality.",
+    "blind-spot-census": "Compare lists and show the arithmetic in chat, since no listed tool estimates unnamed concerns. Use search_decisions only to find a prior census the user saved.",
+    "surprise-review": "Score forecasts in chat, since no listed tool scores them. Use get_record for the original prediction, record_decision_outcome for the result and record_assumption_evidence for a belief the surprise contradicts.",
     "discovery-workbench": "Use search_decisions, list_reviews_due and get_record for history. Check find_similar_decisions for tag matches. Use record_decision_outcome for a review and record_assumption_evidence for a belief. Keep unresolved items scheduled. Use export_records page by page or delete_record for one exact record only on request. Journal entries are separate from register snapshots.",
 }
 SERVER_FILES = (
@@ -24,6 +26,31 @@ SERVER_FILES = (
     "decision_mcp/memory.py",
 )
 WORKBENCH = "skills/discovery-workbench/"
+CHAT_ONLY = (
+    "On request include the complete JSON for private reuse. "
+    "Do not fetch software or claim automated validation or file creation.\n\n"
+)
+# Text editions replace each local script step with the same work shown in chat.
+CHAT_STEPS = {
+    "discovery-workbench": (
+        "3. For requested file output",
+        "4. Lead with",
+        "3. Show a dated review in chat with ID, question, status, evidence, decision, owner and next review. "
+        "Sort by due date, including closed follow-ups. On request include the complete JSON snapshot for private reuse. "
+        "Check dates, capacity and history against the supplied snapshot. Do not fetch software or claim automated validation or file creation.\n\n",
+    ),
+    "blind-spot-census": (
+        "6. For requested file output",
+        "7. **Recommend.**",
+        "6. Show the areas, the matching table and each step of the arithmetic in chat. " + CHAT_ONLY,
+    ),
+    "surprise-review": (
+        "6. For requested file output",
+        "7. **Change one thing.**",
+        "6. Show the forecasts, surprises and each step of the arithmetic in chat. If an earlier snapshot is supplied, "
+        "check that no recorded forecast changed and none was added with an earlier date. " + CHAT_ONLY,
+    ),
+}
 
 
 def encoded(data):
@@ -32,22 +59,20 @@ def encoded(data):
 
 def chat_files(files):
     result = {k: v for k, v in files.items() if k.endswith(".md") and k.startswith("skills/")}
+    for name, (first, following, chat) in CHAT_STEPS.items():
+        path = f"skills/{name}/SKILL.md"
+        text = result[path].decode()
+        start = text.index(first)
+        result[path] = (text[:start] + chat + text[text.index(following, start) :]).encode()
     skill = WORKBENCH + "SKILL.md"
-    text = result[skill].decode()
-    start = text.index("3. For requested file output")
-    end = text.index("4. Lead with", start)
     result[skill] = (
-        text[:start]
-        .replace("create an offline review dashboard", "show a dated review in chat")
+        result[skill]
+        .replace(b"create an offline review dashboard", b"show a dated review in chat")
         .replace(
-            "Check these judgments separately from file validation.",
-            "Verify each decision against its source.",
+            b"Check these judgments separately from file validation.",
+            b"Verify each decision against its source.",
         )
-        + "3. Show a dated review in chat with ID, question, status, evidence, decision, owner and next review. "
-        "Sort by due date, including closed follow-ups. On request include the complete JSON snapshot for private reuse. "
-        "Check dates, capacity and history against the supplied snapshot. Do not fetch software or claim automated validation or file creation.\n\n"
-        + text[end:]
-    ).encode()
+    )
     reference = WORKBENCH + "references/register.md"
     result[reference] = result[reference].replace(
         b" Earlier renderers reject the extra field. The current renderer accepts older snapshots unchanged.",

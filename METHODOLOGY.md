@@ -1,6 +1,6 @@
 # How to find a question worth asking
 
-Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. The plugin applies that playbook to four product workflows. The audit, evidence register and synthetic scenarios are applications of the method. No external reading or account is needed to run it.
+Manoj Ganapathi’s [Your AI Is Too Polite to Save You: A Field Guide to Finding Unknown Unknowns](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) introduced the approach. His *Unknown Unknowns PM Playbook* adapted it for product decisions. The plugin applies that playbook to six product workflows. The audit, evidence register, census, surprise review and synthetic scenarios are applications of the method. No external reading or account is needed to run it.
 
 ## Start with the decision someone would make today
 
@@ -27,6 +27,42 @@ Using the [fictional contract review packet](examples/contract-review/brief.md),
 4. **Filter.** A digital report can be replaced. Physical custody rules would add needless friction. Keep the question about which copy the recipient uses after recovery. Remove the analogy and see whether that observation disappears. If it adds nothing, discard it. A comparison alone contributes zero evidence about customers.
 5. **Convert.** Hold speed constant and vary whether a file fails. Hold failure constant and vary speed. If lists follow failures, prototype reconciliation. If lists follow waiting, test faster processing while protecting completeness. Missing timing leaves the funding decision open.
 
+## How much is still missing?
+
+The five steps find a blind spot. They cannot say whether to keep looking. Two further steps close that loop.
+
+1. **Count** before you commit. Compare what separate reviewers found.
+2. **Learn** once the result is in. Ask how each surprise got past you, and look there first next time.
+
+### Count
+
+Ecologists estimate how many species a survey missed from how many turned up only once or twice. Software teams have applied the same reasoning to [defects that inspections missed](https://pure.ul.ie/en/publications/a-comprehensive-evaluation-of-capture-recapture-models-for-estima/). Blind Spot Census applies it to concerns. With `m` separate reviewers of the same ground, `Q1` concerns named by exactly one and `Q2` named by exactly two, it uses the bias-corrected form of [Chao's lower bound](https://gwern.net/doc/statistics/order/capture/2017-chao.pdf).
+
+`unnamed ≈ ((m − 1) / m) × Q1 × (Q1 − 1) / (2 × (Q2 + 1))`
+
+The defect research warns that small review teams can underestimate badly. [Our simulation](evals/README.md#accuracy-of-the-census-estimate) shows the same and also shows the figure overshooting at times. So the skill needs three separate sources including two people, shows the counts and refuses when reviewers covered different ground.
+
+**Why AI passes count once.** A study of seven language models found [their answers far more alike than people's](https://arxiv.org/html/2501.19361v1), even though each scored about as well as a person on originality. Ten personas agreeing is closer to one opinion than ten. Counting them separately would shrink the estimate exactly when the team is most fooled.
+
+**Where to look.** Draw the areas before reading the lists. Tyson Browning's work on [finding unknown unknowns in projects](https://i2insights.org/2019/11/05/detecting-unknown-unknowns-in-projects/) suggests examining the result, process, organization, tools, goals and context. Look hardest where things are complex, changing or described differently by different people. An area nobody examined matters more than any estimate.
+
+### Learn
+
+Many surprises were [knowable but not known](https://sloanreview.mit.edu/article/reducing-unwelcome-surprises-in-project-management). Surprise Review sorts each one by how it got through.
+
+| Origin | What happened | Where to look next time |
+|---|---|---|
+| Raised | Someone named it and it was set aside | The rule for reopening a dismissed concern |
+| Held | Someone knew and nobody asked | The list of people you ask |
+| Unread | A signal existed and nobody was watching it | The signal, its level and its reader |
+| Unfound | Nothing earlier in the records searched | The size and reversibility of the bet |
+
+Unread and raised echo the failures of recognition and prioritization in Max Bazerman and Michael Watkins's account of [predictable surprises](https://www.library.hbs.edu/working-knowledge/three-steps-for-crisis-prevention). The four origins and their remedies are our adaptation and have not been validated as a scale.
+
+Forecasts give the review something fixed to compare with. Write chances before the result, then average the squared error, known as the Brier score. The script rejects a later snapshot that edits, removes or backdates a forecast. Below 20 settled forecasts it reports the score without judging the forecaster.
+
+Work through both steps in [the repair visit case](examples/blind-spots/README.md).
+
 ## Connect the two moves
 
 The objection identifies **who bears the cost**. The jump identifies **what to observe**. Together they give a precise question. After a successful retry, can the recipient identify the current copy and account for every original input? An audit can trace where the answer becomes unknowable. A register can preserve the prediction until evidence arrives.
@@ -40,6 +76,8 @@ For a high-stakes choice, give independent reviewers the same neutral packet wit
 | Options competing for time, a rollout threshold or a reversible choice | Product Decision | A recommendation, sacrifice and reason to reconsider |
 | One bet or puzzling measurement | PM Unknown Unknowns | A rival explanation and a result that changes the bet |
 | Several artifacts or a whole journey | Product X-Ray | A trace from promise to outcome, including omissions, workarounds and recovery |
+| Lists from several people | Blind Spot Census | Areas nobody examined, concerns one person holds and a rough count still unnamed |
+| A result, or a bet about to start | Surprise Review | Scored forecasts, the origin of each surprise and one change to the next review |
 | Findings or a previous review | Discovery Workbench | A dated register with explicit predictions, evidence and decision history |
 
 Use any one independently. An audit can surface a decision to challenge, and a failed test can reopen the audit. In a register, queue excess work, keep unresolved harm visible and revisit overdue items. Separate a changed human decision from a recommendation. Judge a review by a better choice, a useful observation or a cheaper way to resolve uncertainty. Counting clever ideas rewards speculation.

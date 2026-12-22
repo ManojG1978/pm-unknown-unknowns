@@ -1,0 +1,119 @@
+{
+  "title": "Repair visits | One-region pilot",
+  "as_of": "2026-06-30",
+  "decision": "Extend automatic rescheduling from the North region to every region",
+  "forecasts": [
+    {
+      "id": "P1",
+      "claim": "Missed visits fall by at least 2 percentage points",
+      "by": "Product manager",
+      "made": "2026-06-01",
+      "chance": 75,
+      "due": "2026-06-30",
+      "outcome": "yes",
+      "settled": "2026-06-30",
+      "evidence": "Visit log, 1–28 June. Missed visits fell from 11% to 8% of booked visits."
+    },
+    {
+      "id": "P2",
+      "claim": "Fewer than 5% of rescheduled customers phone dispatch",
+      "by": "Product manager",
+      "made": "2026-06-01",
+      "chance": 80,
+      "due": "2026-06-30",
+      "outcome": "no",
+      "settled": "2026-06-30",
+      "evidence": "Call log, 1–28 June. 41 of 500 rescheduled customers called, or 8.2%."
+    },
+    {
+      "id": "P3",
+      "claim": "No two-person job is split",
+      "by": "Operations lead",
+      "made": "2026-06-01",
+      "chance": 60,
+      "due": "2026-06-30",
+      "outcome": "no",
+      "settled": "2026-06-30",
+      "evidence": "Dispatch log. Three of 22 two-person jobs were split."
+    },
+    {
+      "id": "P4",
+      "claim": "At least 90% of changes reach a technician before departure",
+      "by": "Operations lead",
+      "made": "2026-06-01",
+      "chance": 70,
+      "due": "2026-06-30",
+      "outcome": "yes",
+      "settled": "2026-06-30",
+      "evidence": "Phone sync log. 468 of 500 changes, or 93.6%."
+    },
+    {
+      "id": "P5",
+      "claim": "No customer pays a duplicate call-out fee",
+      "by": "Product manager",
+      "made": "2026-06-01",
+      "chance": 90,
+      "due": "2026-06-30",
+      "outcome": "no",
+      "settled": "2026-06-30",
+      "evidence": "Billing export, 16 June. 14 customers were charged twice. All were refunded."
+    },
+    {
+      "id": "P6",
+      "claim": "The rollout reaches every region",
+      "by": "Product manager",
+      "made": "2026-06-01",
+      "chance": 65,
+      "due": "2026-07-31",
+      "outcome": "open",
+      "settled": "",
+      "evidence": "Settled by the release log."
+    }
+  ],
+  "surprises": [
+    {
+      "id": "U1",
+      "what": "Fourteen customers were charged a second call-out fee",
+      "effect": "harm",
+      "forecast": "P5",
+      "noticed": "2026-06-16",
+      "origin": "raised",
+      "first_signal": "2026-05-12",
+      "evidence": "The billing analyst listed it on 12 May (C13). The 15 May meeting marked billing out of scope.",
+      "next_time": "Proposed: before a launch, the product manager writes what would bring each set-aside concern back."
+    },
+    {
+      "id": "U2",
+      "what": "Customers phoned to ask whether the same technician was coming",
+      "effect": "harm",
+      "forecast": "P2",
+      "noticed": "2026-06-09",
+      "origin": "unread",
+      "first_signal": "2026-04-20",
+      "evidence": "April call notes mention the question nine times. Nobody was assigned to read them.",
+      "next_time": "Proposed: the support lead reads tagged call notes weekly during a pilot."
+    },
+    {
+      "id": "U3",
+      "what": "The depot closes early on Fridays, so moved jobs went out without parts",
+      "effect": "harm",
+      "forecast": "none",
+      "noticed": "2026-06-12",
+      "origin": "held",
+      "first_signal": "2026-03-02",
+      "evidence": "The depot clerk had posted the hours on 2 March. No reviewer worked at the depot.",
+      "next_time": "Proposed: add the depot clerk to the next separate review."
+    },
+    {
+      "id": "U4",
+      "what": "Neighbours agreed to share a slot and saved the technician a trip",
+      "effect": "benefit",
+      "forecast": "none",
+      "noticed": "2026-06-23",
+      "origin": "unfound",
+      "first_signal": "",
+      "evidence": "Searched April and May call notes, the visit log and all eight lists. Nothing earlier found.",
+      "next_time": "Proposed: offer shared slots to one street before building anything."
+    }
+  ]
+}

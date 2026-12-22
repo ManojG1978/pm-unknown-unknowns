@@ -28,11 +28,13 @@ class Editions(unittest.TestCase):
                 "README.md",
                 "LICENSE.md",
                 "skills/discovery-workbench/references/register.md",
+                "skills/blind-spot-census/references/census.md",
+                "skills/surprise-review/references/review.md",
                 *(f"skills/{skill}/SKILL.md" for skill in package.SKILLS),
             },
         )
         self.assertNotRegex(
-            b"\n".join(pack.values()), rb"https?://|render\.py|dashboard|\.mcp\.json"
+            b"\n".join(pack.values()), rb"https?://|\.py\b|python3|dashboard|\.mcp\.json"
         )
         self.assertEqual(pack["LICENSE.md"], self.original["LICENSE"])
         for path, data in self.files["skills"].items():
@@ -45,12 +47,13 @@ class Editions(unittest.TestCase):
         for name, data in self.files.items():
             self.assertEqual(".mcp.json" in data, name.startswith(("codex-connected", "mcp-only")))
             self.assertEqual(
-                any(k.endswith("render.py") for k in data), name in ("claude", "openai")
+                any(k.startswith("skills/") and k.endswith(".py") for k in data),
+                name in ("claude", "openai"),
             )
             self.assertEqual(any(k.endswith("app.py") for k in data), name == "server")
             self.assertEqual(
                 sum(k.endswith("SKILL.md") for k in data),
-                0 if name == "server" or name.startswith("mcp-only") else 4,
+                0 if name == "server" or name.startswith("mcp-only") else len(package.SKILLS),
             )
             self.assertFalse(any(k.startswith("/") or ".." in Path(k).parts for k in data))
 

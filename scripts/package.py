@@ -12,7 +12,8 @@ import editions
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "pm-unknown-unknowns"
 PLUGIN = ROOT / "plugins" / NAME
-SKILLS = ("product-decision", NAME, "product-xray", "discovery-workbench")  # Reviewed inventory
+SKILLS = ("product-decision", NAME, "product-xray", "blind-spot-census", "discovery-workbench",
+          "surprise-review")  # Reviewed inventory
 OUT = ROOT / "dist"
 
 
@@ -50,7 +51,11 @@ def inventories(preview=True, root=ROOT):
     for key in ("logo", "composerIcon"):
         check(ui[key] == "./assets/icon.png", "Unexpected icon path")
     common = ["assets/icon.png", "LICENSE", "skills/discovery-workbench/scripts/render.py",
-              "skills/discovery-workbench/references/register.md"]
+              "skills/discovery-workbench/references/register.md",
+              "skills/blind-spot-census/scripts/census.py",
+              "skills/blind-spot-census/references/census.md",
+              "skills/surprise-review/scripts/review.py",
+              "skills/surprise-review/references/review.md"]
     agents = []
     actual = {p.name for p in (plugin / "skills").iterdir() if p.is_dir()}
     check(actual == set(SKILLS) and len(SKILLS) == len(actual), "Review SKILLS inventory")
