@@ -50,7 +50,9 @@ This edition includes seven text-based skills. Reviews happen in chat. It includ
 
 Based on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
 
-[Worked decisions](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/examples/decisions.md) · [Blind spot replay](https://github.com/ManojG1978/pm-unknown-unknowns/tree/main/examples/blind-spots) · [Tripwire replay](https://github.com/ManojG1978/pm-unknown-unknowns/tree/main/examples/tripwires) · [Tests and evidence](https://github.com/ManojG1978/pm-unknown-unknowns/tree/main/evals) · [Method](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/METHODOLOGY.md) · [Privacy](https://github.com/ManojG1978/pm-unknown-unknowns/blob/main/PRIVACY.md) · [Support](https://github.com/ManojG1978/pm-unknown-unknowns/issues)
+[Worked decisions](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.1.0/examples/decisions.md) · [Method](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.1.0/METHODOLOGY.md) · [Privacy](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.1.0/PRIVACY.md) · [Support](https://github.com/ManojG1978/pm-unknown-unknowns/issues)
+
+Those pages describe the first four skills. The same repository has worked examples for all seven, the tests and their recorded results, and the current versions of each page.
 
 ## Install from the directory
 
