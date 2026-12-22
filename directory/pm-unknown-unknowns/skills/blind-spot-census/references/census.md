@@ -2,30 +2,26 @@
 
 UTF-8 JSON. Use exactly these keys. Text values are nonempty. Example with invented data:
 
-```json
-{
-  "title": "Reminder rollout",
-  "as_of": "2026-05-15",
-  "decision": "Turn on automatic reminders for every region",
-  "areas": ["Customers", "Dispatch", "Contracts"],
-  "scope": ["Customers", "Dispatch"],
-  "sources": [{
-    "id": "S1",
-    "role": "Support lead",
-    "kind": "person",
-    "separate": true,
-    "covered": ["Customers", "Dispatch"]
-  }],
-  "concerns": [{
-    "id": "C1",
-    "area": "Customers",
-    "concern": "Messages to landlines never arrive",
-    "named_by": ["S1"],
-    "standing": "open",
-    "note": "Support log, April. Check the number type before sending."
-  }]
-}
-```
+| Where | Key | Example value |
+|---|---|---|
+| top level | `title` | `"Reminder rollout"` |
+| top level | `as_of` | `"2026-05-15"` |
+| top level | `decision` | `"Turn on automatic reminders for every region"` |
+| top level | `areas` | `["Customers", "Dispatch", "Contracts"]` |
+| top level | `scope` | `["Customers", "Dispatch"]` |
+| top level | `sources` | list of entries, see each of `sources` below |
+| top level | `concerns` | list of entries, see each of `concerns` below |
+| each of `sources` | `id` | `"S1"` |
+| each of `sources` | `role` | `"Support lead"` |
+| each of `sources` | `kind` | `"person"` |
+| each of `sources` | `separate` | `true` |
+| each of `sources` | `covered` | `["Customers", "Dispatch"]` |
+| each of `concerns` | `id` | `"C1"` |
+| each of `concerns` | `area` | `"Customers"` |
+| each of `concerns` | `concern` | `"Messages to landlines never arrive"` |
+| each of `concerns` | `named_by` | `["S1"]` |
+| each of `concerns` | `standing` | `"open"` |
+| each of `concerns` | `note` | `"Support log, April. Check the number type before sending."` |
 
 - `areas` lists everything the decision touches, agreed before reading the lists. `scope` holds the areas every counted source was asked to examine.
 - `kind` is `person`, `ai` or `record`. A record is an existing body of evidence, such as a support log reviewed on its own. All `ai` sources count as one.

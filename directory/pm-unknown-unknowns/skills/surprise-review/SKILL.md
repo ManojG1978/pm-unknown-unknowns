@@ -29,7 +29,7 @@ Write three to seven forecasts tied to the decision. Each needs a claim someone 
    | unfound | No earlier signal found in the records searched | Keep the next bet smaller or easier to reverse |
 
    Use `unfound` only after naming the records searched. It means not found, which differs from unknowable. If evidence for an origin is thin, say which record would settle it. Hindsight makes weak signals look loud, so ask how many similar signals came to nothing.
-6. Show the forecasts, surprises and each step of the arithmetic in chat. If an earlier snapshot is supplied, check that no recorded forecast changed and none was added with an earlier date. On request include the complete JSON for private reuse. Do not fetch software or claim automated validation or file creation.
+6. Show the forecasts, surprises and each step of the arithmetic in chat. If an earlier snapshot is supplied, check that no recorded forecast changed and none was added with an earlier date. On request include the complete JSON in [the review format](references/review.md) for private reuse. Do not fetch software or claim automated validation or file creation.
 
 7. **Change one thing.** Lead with the most common or costliest origin and one change to how the next decision is reviewed. Name the role, signal or rule to add and mark proposed owners. Then give the decision this outcome reopens. If other plans rest on the belief that failed, use decision-tripwires to find them. One surprise supports a small change. A repeated origin across several bets supports a standing rule. Say what this review cannot establish, including whether the team would have acted on the signal.
 

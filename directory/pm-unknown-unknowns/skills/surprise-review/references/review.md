@@ -2,35 +2,31 @@
 
 UTF-8 JSON. Use exactly these keys. Text values are nonempty unless noted. Dates are YYYY-MM-DD. Example with invented data:
 
-```json
-{
-  "title": "Reminder pilot",
-  "as_of": "2026-06-30",
-  "decision": "Extend reminders to every region",
-  "forecasts": [{
-    "id": "P1",
-    "claim": "Fewer than 5% of rescheduled customers call dispatch",
-    "by": "Product manager",
-    "made": "2026-06-01",
-    "chance": 80,
-    "due": "2026-06-30",
-    "outcome": "no",
-    "settled": "2026-06-30",
-    "evidence": "Call log, 1–28 June. 41 of 500 called."
-  }],
-  "surprises": [{
-    "id": "U1",
-    "what": "Customers called to ask whether the same technician was coming",
-    "effect": "harm",
-    "forecast": "P1",
-    "noticed": "2026-06-09",
-    "origin": "unread",
-    "first_signal": "2026-04-20",
-    "evidence": "April call notes mention the question nine times",
-    "next_time": "Proposed: support reads tagged call notes weekly during a pilot"
-  }]
-}
-```
+| Where | Key | Example value |
+|---|---|---|
+| top level | `title` | `"Reminder pilot"` |
+| top level | `as_of` | `"2026-06-30"` |
+| top level | `decision` | `"Extend reminders to every region"` |
+| top level | `forecasts` | list of entries, see each of `forecasts` below |
+| top level | `surprises` | list of entries, see each of `surprises` below |
+| each of `forecasts` | `id` | `"P1"` |
+| each of `forecasts` | `claim` | `"Fewer than 5% of rescheduled customers call dispatch"` |
+| each of `forecasts` | `by` | `"Product manager"` |
+| each of `forecasts` | `made` | `"2026-06-01"` |
+| each of `forecasts` | `chance` | `80` |
+| each of `forecasts` | `due` | `"2026-06-30"` |
+| each of `forecasts` | `outcome` | `"no"` |
+| each of `forecasts` | `settled` | `"2026-06-30"` |
+| each of `forecasts` | `evidence` | `"Call log, 1–28 June. 41 of 500 called."` |
+| each of `surprises` | `id` | `"U1"` |
+| each of `surprises` | `what` | `"Customers called to ask whether the same technician was coming"` |
+| each of `surprises` | `effect` | `"harm"` |
+| each of `surprises` | `forecast` | `"P1"` |
+| each of `surprises` | `noticed` | `"2026-06-09"` |
+| each of `surprises` | `origin` | `"unread"` |
+| each of `surprises` | `first_signal` | `"2026-04-20"` |
+| each of `surprises` | `evidence` | `"April call notes mention the question nine times"` |
+| each of `surprises` | `next_time` | `"Proposed: support reads tagged call notes weekly during a pilot"` |
 
 - `chance` is a whole number from 1 to 99, the stated chance that the claim turns out true.
 - `outcome` is `open`, `yes`, `no` or `void`. For `open`, set `settled` to an empty string and say in `evidence` what will settle it. Otherwise `settled` is the date of the evidence, after `made` and no later than `as_of`.

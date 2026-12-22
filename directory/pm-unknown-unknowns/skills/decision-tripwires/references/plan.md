@@ -2,37 +2,36 @@
 
 UTF-8 JSON, one file per decision. Use exactly these keys. Text values are nonempty unless noted. Dates are YYYY-MM-DD. Example with invented data:
 
-```json
-{
-  "title": "Cheaper plan",
-  "as_of": "2026-09-21",
-  "decision": "Offer the 40-credit plan to new customers",
-  "owner": "Pricing lead",
-  "status": "active",
-  "beliefs": [{
-    "id": "existing-stay",
-    "belief": "Existing customers keep their current plan",
-    "standing": "untested",
-    "evidence": "No switching data before launch"
-  }],
-  "tripwires": [{
-    "id": "T1",
-    "belief": "existing-stay",
-    "signal": "Existing customers who switched, running total",
-    "source": "Weekly billing report, plan changes tab",
-    "reader": "Billing analyst (proposed)",
-    "direction": "rise",
-    "level": 30,
-    "breaks_at": 60,
-    "days_to_act": 5,
-    "next_read": "2026-09-28",
-    "action": "Pause the offer for existing accounts",
-    "actor": "Pricing lead",
-    "readings": [{"date": "2026-09-14", "value": 22, "source": "Billing report, week 37"}],
-    "response": ""
-  }]
-}
-```
+| Where | Key | Example value |
+|---|---|---|
+| top level | `title` | `"Cheaper plan"` |
+| top level | `as_of` | `"2026-09-21"` |
+| top level | `decision` | `"Offer the 40-credit plan to new customers"` |
+| top level | `owner` | `"Pricing lead"` |
+| top level | `status` | `"active"` |
+| top level | `beliefs` | list of entries, see each of `beliefs` below |
+| top level | `tripwires` | list of entries, see each of `tripwires` below |
+| each of `beliefs` | `id` | `"existing-stay"` |
+| each of `beliefs` | `belief` | `"Existing customers keep their current plan"` |
+| each of `beliefs` | `standing` | `"untested"` |
+| each of `beliefs` | `evidence` | `"No switching data before launch"` |
+| each of `tripwires` | `id` | `"T1"` |
+| each of `tripwires` | `belief` | `"existing-stay"` |
+| each of `tripwires` | `signal` | `"Existing customers who switched, running total"` |
+| each of `tripwires` | `source` | `"Weekly billing report, plan changes tab"` |
+| each of `tripwires` | `reader` | `"Billing analyst (proposed)"` |
+| each of `tripwires` | `direction` | `"rise"` |
+| each of `tripwires` | `level` | `30` |
+| each of `tripwires` | `breaks_at` | `60` |
+| each of `tripwires` | `days_to_act` | `5` |
+| each of `tripwires` | `next_read` | `"2026-09-28"` |
+| each of `tripwires` | `action` | `"Pause the offer for existing accounts"` |
+| each of `tripwires` | `actor` | `"Pricing lead"` |
+| each of `tripwires` | `readings` | list of entries, see each of `readings` below |
+| each of `tripwires` | `response` | `""` |
+| each of `readings` in each of `tripwires` | `date` | `"2026-09-14"` |
+| each of `readings` in each of `tripwires` | `value` | `22` |
+| each of `readings` in each of `tripwires` | `source` | `"Billing report, week 37"` |
 
 - `status` is `active` or `ended`. An ended decision is never listed for reopening.
 - A belief `id` is shared across plans. Two plans that use the same ID must use the same `belief` text. `standing` is `untested`, `holds` or `failed`, with its source in `evidence`. A failed belief stays failed. If something changed, add a new belief.
