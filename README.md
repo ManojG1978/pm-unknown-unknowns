@@ -4,7 +4,7 @@
 
 Bring one decision to your assistant. Get a recommendation you can challenge, the evidence behind it and a reason to revisit it. Use a few sentences for a reversible choice. Keep a dated record when the consequences outlast the meeting.
 
-[Install](#install) · [Try six fictional decisions](examples/decisions.md) · [Replay a rollout review](examples/contract-review/README.md) · [How the method works](METHODOLOGY.md)
+[Install](#install) · [Try six fictional decisions](examples/decisions.md) · [Count what a review missed](examples/blind-spots/README.md) · [Replay a rollout review](examples/contract-review/README.md) · [Check that it works](evals/README.md) · [How the method works](METHODOLOGY.md)
 
 ## Try a launch decision
 
@@ -27,9 +27,29 @@ The apparent lift of 7.5 percentage points compares different populations. Among
 | We have one slot. Which project gets it? | `$product-decision` | A choice, the alternative displaced and where the ranking flips |
 | Everyone agrees on the plan. What are we missing? | `$pm-unknown-unknowns` | A competing explanation and an observation that would distinguish it |
 | Our dashboard says success. Why do users still need a workaround? | `$product-xray` | A trace across the spec, metrics and research showing where the promise breaks |
+| We all listed the risks. Did we look hard enough? | `$blind-spot-census` | Areas nobody examined and a rough count of concerns still unnamed |
+| The launch surprised us. Could we have known? | `$surprise-review` | Each surprise traced to its earliest signal and one change to how you look |
 | What did we learn since the last review? | `$discovery-workbench` | A dated comparison of predictions, observations, human decisions and outstanding checks |
 
 Use one skill at a time or pass the answer into another. No dashboard or file access is needed to make a decision. In hosts with slash commands, replace `$product-decision` with `/pm-unknown-unknowns:product-decision` and use the same prefix for the other skills. You can also ask for the skill by name.
+
+## How many risks has nobody named?
+
+Ask an assistant for blind spots and it returns a list. Ask again and it returns a longer one. Neither tells you when to stop. The overlap between lists written separately does.
+
+> $blind-spot-census Four of us listed launch risks before comparing notes. We all covered setup, billing and support. We named 11 in total. Six came from one person only and two from exactly two people. We also asked an AI model to play five personas, and they all raised the same three. We lock the plan on Friday. Have we looked hard enough?
+
+**A useful answer**
+
+Look once more before Friday. So many single mentions suggest roughly four risks these reviewers could still name. The five personas count as one source at most, because one model agreeing with itself confirms nothing. Start with the six risks that one person holds, and ask which areas nobody covered.
+
+The figure is rough and usually low. [A simulation you can rerun](evals/README.md#accuracy-of-the-census-estimate) shows how far off it gets. With fewer than three separate sources the skill gives no number.
+
+After the launch, `$surprise-review` compares what happened with forecasts recorded beforehand. It asks whether someone raised the problem, someone knew and was never asked, a signal went unread, or nothing earlier could be found. Each answer changes where the next review looks. [Follow one team through both steps](examples/blind-spots/README.md).
+
+## Check that it works
+
+You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and fourteen behavior cases that compare answers with and without the plugin. The page says which results are recorded and which are still missing. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
 
 ## Bring your own decision
 
@@ -64,7 +84,7 @@ In the [fictional contract review case](examples/contract-review/README.md), all
 
 ## Choose an edition
 
-The four skills work without a server. Start with a brief in chat. Add the calculator connection when comparing numbers often, or a local dashboard when you need a review file.
+The six skills work without a server. Start with a brief in chat. Add the calculator connection when comparing numbers often, or a local dashboard when you need a review file.
 
 | Goal | Choose | What leaves the conversation |
 |---|---|---|
@@ -140,8 +160,8 @@ Use the row matching your installation. Restart the session afterwards. For a ma
 
 Use fictional or redacted material. An imagined objection or analogy can suggest a test. It supplies no customer evidence. Check the arithmetic, the source and the people excluded from the analysis. A human owns the decision.
 
-The optional renderer needs `python3` version 3.10+ and its standard library. It reads named JSON snapshots and creates a new offline HTML file. Both files contain the history in plain text. The renderer sends nothing. The community install adds no hooks, remote services or telemetry. For connected editions, inspect the endpoint and [privacy terms](PRIVACY.md) before sending data. Your assistant and any connected tools have their own permissions and data policies.
+Three optional scripts need `python3` version 3.10+ and its standard library. Each reads the JSON files you name and creates a new offline HTML file. Both contain the history in plain text. The scripts send nothing. The community install adds no hooks, remote services or telemetry. For connected editions, inspect the endpoint and [privacy terms](PRIVACY.md) before sending data. Your assistant and any connected tools have their own permissions and data policies.
 
 The method builds on Manoj Ganapathi’s [original field guide](https://www.linkedin.com/pulse/your-ai-too-polite-save-you-field-guide-finding-manoj-ganapathi-tqwsc/) and *Unknown Unknowns PM Playbook*.
 
-[Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Behavior checks](EVALUATION.md) · [Contributing](CONTRIBUTING.md) · [Content review](CONTENT_REVIEW.md) · [Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Release guide](RELEASING.md) · [Change log](CHANGELOG.md) · [License](LICENSE)
+[Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Tests and evidence](evals/README.md) · [Behavior checks](EVALUATION.md) · [Contributing](CONTRIBUTING.md) · [Content review](CONTENT_REVIEW.md) · [Releases](https://github.com/ManojG1978/pm-unknown-unknowns/releases) · [Release guide](RELEASING.md) · [Change log](CHANGELOG.md) · [License](LICENSE)

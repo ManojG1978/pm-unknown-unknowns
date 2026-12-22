@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — 2026-12-22
+
+**Did we look hard enough, and could we have known?** Two new skills close the loop around finding blind spots.
+
+- **Blind Spot Census** compares concerns that people listed separately. It shows areas nobody examined and gives a rough count of concerns still unnamed. All AI passes count as one source. It gives no number when the lists cannot support one.
+- **Surprise Review** scores forecasts recorded before a launch and traces each surprise to its earliest signal. Its script rejects forecasts that were edited or backdated between snapshots.
+- [Follow a fictional pilot](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/examples/blind-spots/README.md) from eight lists of concerns to four surprises.
+- [Check the plugin yourself](https://github.com/ManojG1978/pm-unknown-unknowns/blob/v1.3.0/evals/README.md) with tests, an accuracy simulation and fourteen behavior cases that compare answers with and without the plugin. No behavior results are recorded yet.
+- Pull requests now run the tests, both hosts' installs and strict marketplace validation.
+
+**Upgrading from 1.2.0** — Existing registers and journals work unchanged. Both new skills work in chat. Their optional scripts need `python3` 3.10 or newer.
+
 ## 1.2.0 — 2026-12-18
 
 **Would the same decision survive a second look?** Compare the forecast with later evidence and see which other choices depended on the same belief.

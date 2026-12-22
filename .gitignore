@@ -12,3 +12,4 @@ __pycache__/
 *.sqlite*
 *.db
 .ruff_cache/
+evals/results/latest/

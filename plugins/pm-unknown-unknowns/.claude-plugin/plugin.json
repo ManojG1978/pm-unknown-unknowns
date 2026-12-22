@@ -1,7 +1,7 @@
 {
   "name": "pm-unknown-unknowns",
-  "version": "1.2.0",
-  "description": "Choose what to fund, ship or stop. Challenge assumptions, audit product journeys and revisit decisions with new evidence.",
+  "version": "1.3.0",
+  "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what your reviews have missed and learn from each surprise.",
   "author": {
     "name": "Manoj Ganapathi",
     "url": "https://github.com/ManojG1978"
@@ -13,6 +13,8 @@
     "product-management",
     "product-discovery",
     "decision-making",
-    "experimentation"
+    "experimentation",
+    "forecasting",
+    "blind-spots"
   ]
 }

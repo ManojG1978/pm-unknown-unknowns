@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surprise Review"
+  short_description: "Learn what blindsided you and where to look next"
+  default_prompt: "Use $surprise-review to score our forecasts, trace each surprise to its earliest signal and change how we review the next bet."
