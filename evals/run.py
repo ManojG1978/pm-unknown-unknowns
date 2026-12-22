@@ -53,7 +53,7 @@ def claude(args):
         args.output.mkdir(parents=True, exist_ok=True)
         command = ["claude", "plugin", "eval", str(copy), "--trust-plugin", "--no-publish",
                    "--ablation", "with-without", "--runs", str(args.runs), "--threshold", str(args.threshold),
-                   "--max-cost-usd", str(args.max_cost_usd), "--output-dir", str(args.output.resolve())]
+                   "--max-cost-usd", str(args.max_cost_usd), "--concurrency", str(args.concurrency), "--output-dir", str(args.output.resolve())]
         for flag in ("model", "judge_model", "case"):
             if getattr(args, flag):
                 command += ["--" + flag.replace("_", "-"), getattr(args, flag)]
@@ -96,6 +96,7 @@ def main():
     parser.add_argument("--judge-model")
     parser.add_argument("--threshold", type=float, default=0.8)
     parser.add_argument("--max-cost-usd", type=float, default=10)
+    parser.add_argument("--concurrency", type=int, default=1, help="claude only, 1 to 8")
     parser.add_argument("--output", type=Path, default=ROOT / "evals/results/latest")
     args = parser.parse_args()
     if args.host == "list":
