@@ -1,7 +1,7 @@
 {
   "name": "pm-unknown-unknowns",
   "version": "1.3.0",
-  "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what your reviews have missed and learn from each surprise.",
+  "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what reviews missed, set early warnings and learn from each surprise.",
   "author": {
     "name": "Manoj Ganapathi",
     "url": "https://github.com/ManojG1978"
@@ -15,19 +15,21 @@
     "decision-making",
     "experimentation",
     "forecasting",
-    "blind-spots"
+    "blind-spots",
+    "early-warning"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "PM Unknown Unknowns",
     "shortDescription": "Make better product decisions",
-    "longDescription": "Compare options under real constraints, challenge a product bet or trace gaps between a promise and its outcome. Compare separate reviewers' lists to estimate what nobody has named. Score forecasts and trace each surprise to its earliest signal. Keep a local record of predictions, evidence and human decisions.",
+    "longDescription": "Compare options under real constraints, challenge a product bet or trace gaps between a promise and its outcome. Compare separate reviewers' lists to estimate what nobody has named. Set the early signal that should interrupt a plan. Score forecasts and trace each surprise to its earliest signal. Keep a local record of predictions, evidence and human decisions.",
     "developerName": "Manoj Ganapathi",
     "category": "Productivity",
     "capabilities": [
       "Compare product options",
       "Audit product journeys",
       "Estimate undiscovered concerns",
+      "Set early warning signals",
       "Score forecasts and surprises",
       "Track discovery evidence"
     ],

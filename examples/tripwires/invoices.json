@@ -1,0 +1,16 @@
+{
+  "title": "New invoice layout",
+  "as_of": "2026-09-16",
+  "decision": "Move every account to the new invoice on 1 November",
+  "owner": "Billing product manager",
+  "status": "active",
+  "beliefs": [
+    {
+      "id": "admins-read-notes",
+      "belief": "Administrators read release notes before a change takes effect",
+      "standing": "untested",
+      "evidence": "Assumed in the rollout note"
+    }
+  ],
+  "tripwires": []
+}

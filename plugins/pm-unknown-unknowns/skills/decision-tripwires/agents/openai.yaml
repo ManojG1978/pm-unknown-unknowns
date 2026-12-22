@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Tripwires"
+  short_description: "Know which signal should reopen a decision"
+  default_prompt: "Use $decision-tripwires to name the beliefs this plan rests on and the early signal, level and reader that should reopen it."

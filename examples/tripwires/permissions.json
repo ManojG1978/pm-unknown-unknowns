@@ -1,0 +1,16 @@
+{
+  "title": "Stricter defaults",
+  "as_of": "2026-09-18",
+  "decision": "Turn on stricter file permissions for every workspace",
+  "owner": "Security product manager",
+  "status": "ended",
+  "beliefs": [
+    {
+      "id": "admins-read-notes",
+      "belief": "Administrators read release notes before a change takes effect",
+      "standing": "failed",
+      "evidence": "Surprise review, 18 September. 6 of 50 administrators had opened the notes. The change was rolled back."
+    }
+  ],
+  "tripwires": []
+}

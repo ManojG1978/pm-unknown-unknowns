@@ -8,7 +8,7 @@
     {
       "name": "pm-unknown-unknowns",
       "source": "./plugins/pm-unknown-unknowns",
-      "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what your reviews have missed and learn from each surprise."
+      "description": "Choose what to fund, ship or stop. Challenge assumptions, estimate what reviews missed, set early warnings and learn from each surprise."
     }
   ],
   "metadata": {

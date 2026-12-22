@@ -13,7 +13,7 @@ Three questions matter. Does the code do what it says? Is the method sound? Does
 
 ## Behavior cases
 
-Fourteen fictional prompts cover all six skills. They test triggering, arithmetic, restraint, refusals and instructions hidden in supplied text. Two prompts should start no skill at all. Prompts describe a situation the way a PM would and never name a skill. List them with `python3 evals/run.py list`.
+Seventeen fictional prompts cover all seven skills. They test triggering, arithmetic, restraint, refusals and instructions hidden in supplied text. Two prompts should start no skill at all. Prompts describe a situation the way a PM would and never name a skill. List them with `python3 evals/run.py list`.
 
 ```sh
 python3 evals/run.py claude --model sonnet --runs 3 --max-cost-usd 10
@@ -23,6 +23,8 @@ python3 evals/run.py claude --case "census-*" --runs 1
 The runner copies the plugin and the [cases](cases) to a temporary folder, so an installed plugin never contains them. It calls the host's own [plugin eval command](https://code.claude.com/docs/en/plugin-evals), which runs every case with the plugin and again without it. Read the difference first. A case that scores the same in both arms shows the skill added nothing there. Reports go to `evals/results/latest`, which stays out of version control. The cost limit is checked before each run, so runs in flight can pass it.
 
 For the other host, install the plugin, then run `python3 evals/run.py codex`. It sends each prompt that has a pattern check through `codex exec` in a read-only sandbox. It has no comparison arm and no judge, so treat it as a smoke test. The case mix follows [published guidance on testing skills](https://developers.openai.com/blog/eval-skills).
+
+The three tripwire cases were added after the recorded results below and have not been run yet.
 
 **Limits.** We wrote both the skills and the cases, so the cases favor what the skills teach. A model judges the longer answers. Three runs show large effects only. Add a case whenever a real session goes wrong.
 

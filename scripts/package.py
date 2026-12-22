@@ -12,8 +12,8 @@ import editions
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "pm-unknown-unknowns"
 PLUGIN = ROOT / "plugins" / NAME
-SKILLS = ("product-decision", NAME, "product-xray", "blind-spot-census", "discovery-workbench",
-          "surprise-review")  # Reviewed inventory
+SKILLS = ("product-decision", NAME, "product-xray", "blind-spot-census", "decision-tripwires",
+          "discovery-workbench", "surprise-review")  # Reviewed inventory
 OUT = ROOT / "dist"
 
 
@@ -54,6 +54,8 @@ def inventories(preview=True, root=ROOT):
               "skills/discovery-workbench/references/register.md",
               "skills/blind-spot-census/scripts/census.py",
               "skills/blind-spot-census/references/census.md",
+              "skills/decision-tripwires/scripts/tripwires.py",
+              "skills/decision-tripwires/references/plan.md",
               "skills/surprise-review/scripts/review.py",
               "skills/surprise-review/references/review.md"]
     agents = []

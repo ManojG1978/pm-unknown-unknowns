@@ -9,6 +9,6 @@ Use this checklist for every version. Record version, reviewer, checks, limitati
 - [ ] Check every script and dependency for file access, network use, injection and overwrite behavior. Compare actual behavior to both READMEs and the privacy policy. Keep the optional scripts local, visible and inspectable. Reject unexpected hooks, servers, permissions, opaque payloads or downloads.
 - [ ] Follow [the release procedure](RELEASING.md). Verify both fresh installs, checksums, matching manifests, license and support links. Exclude case files from installed skills. Verify the archive actually submitted matches the reviewed version.
 - [ ] Keep a repository release separate from a directory approval. The publisher must review portal declarations and resolve any reviewer feedback before claiming a listing.
-- [ ] Verify the free pack contains only the six skills, their three references, license and guide. Keep listing copy separate. Confirm the intended price before uploading.
+- [ ] Verify the free pack contains only the seven skills, their four references, license and guide. Keep listing copy separate. Confirm the intended price before uploading.
 - [ ] Compare local and public inventories. Check that no preview, local service URL, secret or test fixture enters a public connection. Review server network access, scopes, dependencies, encryption, logs, retention and removal with the operator.
 - [ ] Verify the existing directory submission still points to its original branch. Do not switch the portal to a community build.
