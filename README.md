@@ -62,7 +62,7 @@ When a belief fails, ask which other plans rest on it. The skill compares the pl
 
 ## Check that it works
 
-You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and seventeen behavior cases that compare answers with and without the plugin. In the first recorded run, on fourteen of them, answers scored 88% with the plugin and 77% without. Five cases improved, seven tied and two got worse. After edits, a re-run of three cases improved one, tied one and left one worse. The page lists every score. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
+You can rerun every check in [evals](evals/README.md). It holds unit tests that try to cheat the scripts, the accuracy simulation, and twenty-six behavior cases that compare answers with and without the plugin. In the first recorded run, on fourteen of them, answers scored 88% with the plugin and 77% without. Five cases improved, seven tied and two got worse. After edits, a re-run of three cases improved one, tied one and left one worse. The page lists every score. [Pull request checks](.github/workflows/checks.yml) repeat the tests, both hosts' installs and strict marketplace validation.
 
 ## Bring your own decision
 
