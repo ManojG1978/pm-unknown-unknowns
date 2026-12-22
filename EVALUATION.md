@@ -77,4 +77,4 @@ Compare reviews of similar decisions with and without the skill. Before each rev
 
 Replay the [free text guide](distributions/pack.md) using only its ZIP. Confirm all seven skills route correctly and the four references are available. The text editions must offer a review in chat without fetching software.
 
-For remote or loopback tools, follow the [five positive and three negative prompts](distributions/review.md). In anonymous mode, verify that no journal tools appear. With sign-in enabled, exercise the two-account review and deletion sequence. Record the client, endpoint type, package digest, observed calls and failures. Successful installation and scripted tests alone cannot establish model routing or marketplace acceptance.
+For remote or loopback tools, follow the [seven positive and three negative prompts](distributions/review.md). In anonymous mode, verify that no journal tools appear. With sign-in enabled, exercise the two-account review and deletion sequence. Record the client, endpoint type, package digest, observed calls and failures. Successful installation and scripted tests alone cannot establish model routing or marketplace acceptance.

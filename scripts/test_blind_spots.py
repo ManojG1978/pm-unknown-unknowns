@@ -254,6 +254,37 @@ class Review(Case):
         self.assertEqual(html, page.read_text(encoding="utf-8"))
 
 
+class SharedVectors(unittest.TestCase):
+    """The calculator server is checked against the same file."""
+
+    def setUp(self):
+        self.vectors = json.loads((ROOT / "server/tests/vectors.json").read_text(encoding="utf-8"))
+
+    def test_census(self):
+        for case in self.vectors["unseen"]:
+            people, total = case["people"], case["sources"]
+            sources = [{"id": f"s{i}", "kind": "person" if i < people else "record", "separate": True,
+                        "covered": ["A"]} for i in range(total)]
+            sizes = [1] * case["once"] + [2] * case["twice"] + [3] * case["more"]
+            concerns = [{"id": f"c{i}", "area": "A", "standing": "open",
+                         "named_by": [s["id"] for s in sources[:n]]} for i, n in enumerate(sizes)]
+            result = census.analyze({"areas": ["A"], "scope": ["A"], "sources": sources, "concerns": concerns})
+            for key in ("unseen", "if_merged"):
+                if case[key] is None:
+                    self.assertIsNone(result[key], case)
+                else:
+                    self.assertAlmostEqual(result[key], case[key], places=7)
+
+    def test_scores(self):
+        for case in self.vectors["forecasts"]:
+            forecasts = [{"id": str(i), "chance": c, "outcome": "yes" if h else "no", "due": "2026-01-01"}
+                         for i, (c, h) in enumerate(zip(case["chances"], case["happened"]))]
+            result = review.analyze({"as_of": "2026-01-01", "forecasts": forecasts, "surprises": []})
+            self.assertAlmostEqual(result["brier"], case["brier"])
+            self.assertAlmostEqual(result["expected"], case["expected"])
+            self.assertEqual(len(result["misses"]), case["misses"])
+
+
 class Documents(unittest.TestCase):
     def test_reference_examples_are_valid(self):
         for module, path in ((census, "blind-spot-census/references/census.md"),

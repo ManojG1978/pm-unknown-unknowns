@@ -127,7 +127,7 @@ cd server
 uv run --locked --no-dev python -m decision_mcp
 ```
 
-In another terminal, register the local endpoint with a compatible client. For example, run `codex mcp add pm-decisions --url http://127.0.0.1:8000/mcp`. Start a fresh session and request `calculate_cannibalization` for the example above. Remove the connection with `codex mcp remove pm-decisions` and stop the server with Ctrl+C. Skip manual registration if using a connected package. Local defaults expose six calculators and save no records.
+In another terminal, register the local endpoint with a compatible client. For example, run `codex mcp add pm-decisions --url http://127.0.0.1:8000/mcp`. Start a fresh session and request `calculate_cannibalization` for the example above. Remove the connection with `codex mcp remove pm-decisions` and stop the server with Ctrl+C. Skip manual registration if using a connected package. Local defaults expose eight calculators and save no records.
 
 ### Keep a journal without hosting
 

@@ -1,6 +1,6 @@
 [project]
 name = "pm-decision-mcp"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "mcp>=1.26,<2",
